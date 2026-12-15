@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e2b33">
+<title>QHSE Training</title>
+<style>:root{--bg:#f6f2ea;--ink:#12232e;--muted:#5d6f79;--card:#ffffff;--line:#e3dccf;--teal:#12756f;--gold:#b8863b;--sand:#efe7d8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(160deg,#0e2b33,#123f45 60%,#0f5a54);color:#f3efe6;padding:26px 0 22px}
+.brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9fd0c8}
+h1{font-size:27px;margin:6px 0 4px;font-weight:650;letter-spacing:-.01em}
+.sub{font-size:13.5px;color:#cfe3de}
+.count{margin-top:16px;display:flex;gap:10px}
+.count div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;min-width:62px;text-align:center}
+.count b{display:block;font-size:20px;font-weight:650}
+.count span{font-size:11px;color:#c3dad5;letter-spacing:.06em;text-transform:uppercase}
+main{padding:22px 0 30px}
+.vue{display:none}.vue.on{display:block}
+h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:15px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:0 0 12px}
+.card.tint{background:var(--sand);border-color:#dfd3bd}
+.muted{color:var(--muted);font-size:13.5px}
+.pill{display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:#e6efed;color:var(--teal);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'+';display:inline-block;width:18px;color:var(--teal);font-weight:700}
+details[open] summary:before{content:'–'}
+ul{margin:6px 0 10px;padding-left:20px}li{margin-bottom:5px}
+input[type=search]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);font-size:15px;background:#fff}
+.btn{display:inline-block;border:none;background:var(--teal);color:#fff;padding:11px 16px;border-radius:12px;font-size:14.5px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid #bcd4d0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:14.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.opt:hover{border-color:#b9cdc9}
+.opt.good{background:#e8f4ee;border-color:#7fbf9b}
+.opt.bad{background:#faeae6;border-color:#d99a86}
+.exp{font-size:13.5px;background:#f2f5f4;border-left:3px solid var(--teal);padding:9px 12px;border-radius:0 10px 10px 0;margin:6px 0 14px}
+.bar{height:8px;background:#e6dfd1;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#12756f,#3fa79a);width:0}
+video{width:100%;border-radius:14px;display:block;background:#000;margin-bottom:10px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px 9px;z-index:20}
+nav.tabs button{background:none;border:none;font-family:inherit;font-size:10.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;cursor:pointer;letter-spacing:.02em}
+nav.tabs button i{font-style:normal;font-size:17px;line-height:1}
+nav.tabs button.on{color:var(--teal);font-weight:700}
+.lbl{display:flex;align-items:center;gap:9px;font-size:14px;margin-bottom:9px}
+.lbl input{width:18px;height:18px;accent-color:#12756f}
+a{color:var(--teal)}
+.xpcard{background:linear-gradient(135deg,#0f5a54,#12756f);color:#f2f7f5;border:none}
+.xpcard .lvl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a9d6cd}
+.xpcard b{font-size:24px}
+.xpbar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.xpbar i{display:block;height:100%;background:#f0d9a8;width:0;transition:width .4s}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.tag{font-size:11.5px;color:var(--muted)}.day{border-left:3px solid #bcd4d0;padding:2px 0 4px 12px;margin:0 0 14px}
+.day.today{border-left-color:var(--teal);background:#eef5f2;border-radius:0 12px 12px 0;padding:10px 10px 10px 12px}
+.day .when{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.day .dh{margin:2px 0 2px;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">IFOCOP · Montigny-le-Bretonneux</div>
+<h1>QHSE Training</h1>
+<div class="sub">Responsable QHSE · 15 décembre 2026 → 13 septembre 2027</div>
+<div class="count" id="count"></div>
+</div></header>
+
+<main class="wrap">
+
+<section class="vue on" id="v-accueil">
+<h2>Votre tableau de bord</h2>
+<div class="card xpcard" id="xpcard"></div>
+<div class="grid2" id="stats"></div>
+<div class="card" id="defi" style="margin-top:12px"></div>
+<div class="card tint" style="margin-top:12px">
+<div class="pill">Réflexe du jour</div>
+<p style="margin-top:8px" id="tip"></p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Les quatre gestes qui font la différence</h3>
+<ul class="muted">
+<li>Vingt minutes de relecture le soir même, pas le week-end.</li>
+<li>Une fiche par norme, en une page, avec vos mots.</li>
+<li>Un cas vidéo par semaine, analysé en trois questions.</li>
+<li>Le dossier professionnel commence dès la première semaine de stage.</li>
+</ul>
+</div>
+</section>
+
+<section class="vue" id="v-planning">
+<h2>Votre planning</h2>
+<p class="muted">Semaines 51 et 52, reprises du portail IFOCOP et calées sur vos horaires : 9h–12h le matin, 13h–17h l'après-midi.</p>
+<div class="card tint" id="auj"></div>
+<div id="semaines"></div>
+<div class="card">
+<h3 style="margin-top:0">Trois points à surveiller</h3>
+<ul class="muted">
+<li>Le portail indique un départ à 8h le 16, le 18, le 22 et le 23 : votre arrivée à 9h est à confirmer avec le formateur.</li>
+<li>Le 24 décembre se tient en classe virtuelle sur lms-ifocop.fr : testez la connexion le 23 au soir.</li>
+<li>Le lundi 21 et le vendredi 25 sont libres.</li>
+</ul>
+</div>
+</section>
+
+<section class="vue" id="v-methode">
+<h2>La méthode sur huit mois</h2>
+<p class="muted">Quatre mois de cours, quatre mois de stage, une certification. Ce qui se joue n'est pas la mémoire, c'est la régularité.</p>
+<div class="card">
+<h3 style="margin-top:0">Le calendrier</h3>
+<table>
+<tr><th>Période</th><th>Ce que vous faites</th></tr>
+<tr><td>15 déc. → janv.</td><td>Cours à Montigny, 9h–17h : intégration, fonction qualité, recherche documentaire, plans d'action, puis RSE. Objectif : savoir expliquer les 5 normes en 5 minutes. Le détail des journées est dans l'onglet Planning.</td></tr>
+<tr><td>févr. → mars</td><td>Cours : mise en œuvre, animation, documentation, audits. Objectif : produire un document qualité complet.</td></tr>
+<tr><td>avril</td><td>Fin des cours, recherche de stage, préparation du dossier professionnel.</td></tr>
+<tr><td>avr. → août</td><td>Stage de quatre mois : missions, dossier professionnel, appréciation du tuteur.</td></tr>
+<tr><td>sept.</td><td>Soutenance devant le jury et certification.</td></tr>
+</table>
+<p class="tag" style="margin-top:8px">Le portail IFOCOP annonce parfois 8h ; vos journées sont ramenées à 9h–17h dans l'onglet Planning.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Le rituel hebdomadaire</h3>
+<div id="rituel"></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Prendre des notes utiles</h3>
+<p class="muted">Chaque page en deux colonnes : à gauche les faits et les définitions, à droite ce que cela veut dire pour une entreprise. En bas, une phrase : « si on me demande demain, je réponds quoi ? »</p>
+<table>
+<tr><th>Bloc</th><th>Contenu</th></tr>
+<tr><td>Notions</td><td>Définitions exactes, numéros de normes, articles de loi</td></tr>
+<tr><td>Exemple</td><td>Un cas concret vu en cours ou en entreprise</td></tr>
+<tr><td>Piège</td><td>L'erreur classique, celle que le formateur signale</td></tr>
+<tr><td>Phrase</td><td>Votre réponse en une phrase, à l'oral</td></tr>
+</table>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Le dossier professionnel</h3>
+<ul class="muted">
+<li>Une fiche par mission de stage : contexte, risque ou non-conformité, action menée, résultat mesuré.</li>
+<li>Gardez les preuves : photos, indicateurs avant/après, documents produits.</li>
+<li>Trois missions bien racontées valent mieux que dix listées.</li>
+<li>La soutenance se prépare en mars, pas en septembre.</li>
+</ul>
+</div>
+</section>
+
+<section class="vue" id="v-normes">
+<h2>Les fiches normes</h2>
+<p class="muted">Une page par référentiel : à quoi il sert, ce qu'il exige, ce qu'on vous demandera, et le lien officiel pour approfondir.</p><div class="card tint" style="margin-bottom:14px"><b>Vérifié le 11 décembre 2026.</b> <span class="muted">Éditions contrôlées sur iso.org et sur le site MASE. Deux points ont changé cette année : l'ISO 9001 (édition 2026, publiée le 16 septembre) et l'ISO 14001 (édition 2026, publiée en avril) remplacent les versions 2015.</span></div>
+<div id="fiches"></div>
+</section>
+
+<section class="vue" id="v-lexique">
+<h2>Le lexique</h2>
+<p class="muted">Les mots que le formateur emploiera sans les expliquer. Si vous les avez, vous suivez.</p>
+<input type="search" id="q" placeholder="Chercher un terme…">
+<div id="lex" style="margin-top:12px"></div>
+</section>
+
+<section class="vue" id="v-quiz">
+<h2>Quiz</h2>
+<p class="muted">Dix questions tirées au hasard, correction immédiate avec l'explication. Votre meilleur score est conservé.</p>
+<div id="quizbox"></div>
+</section>
+
+<section class="vue" id="v-cas">
+<h2>Études de cas</h2>
+<p class="muted">Trois mises en situation filmées. Regardez, décrivez ce que vous voyez, puis ouvrez les réponses.</p>
+<div id="casbox"></div>
+</section>
+
+<section class="vue" id="v-expert">
+<h2>Le niveau expert</h2>
+<p class="muted">Ce qui sépare un profil certifié d'un profil ingénieur : les méthodes, les chiffres et la capacité à parler normes au-delà des cinq connues. Tout ce qui suit est vérifiable dans les sources citées.</p>
+<div class="card">
+<h3 style="margin-top:0">Les indicateurs que les ingénieurs citent</h3>
+<p class="muted">Deux formules suffisent pour tenir une conversation de pilotage. Elles se calculent sur l'année, avec les heures travaillées réelles.</p>
+<table><tr><th>Indicateur</th><th>Calcul</th></tr>
+<tr><td>Taux de fréquence (TF)</td><td>nombre d'accidents avec arrêt × 1 000 000 / heures travaillées</td></tr>
+<tr><td>Taux de gravité (TG)</td><td>nombre de journées calendaires perdues × 1 000 / heures travaillées</td></tr>
+<tr><td>Taux de cotisation AT/MP</td><td>fixé par la Carsat selon le secteur et la sinistralité, à comparer d'une année sur l'autre</td></tr></table>
+<div class="exp">Un TF qui baisse avec un TG qui monte signifie souvent des accidents moins nombreux mais plus graves : c'est exactement le raisonnement qu'attend un jury.</div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Trois méthodes à savoir expliquer</h3>
+<p><b>Arbre des causes</b> — après un accident : recueillir les faits, remonter la chaîne, proposer des actions sur chaque fait. Méthode INRS, brochure ED 6163.</p>
+<p><b>AMDEC</b> — avant : décomposer une machine ou un processus, coter gravité, fréquence et détection, puis traiter par priorité. Très employée en industrie et en automobile.</p>
+<p><b>HAZOP</b> — avant, sur les procédés chimiques : examiner chaque déviation possible (plus de pression, moins de débit) et ses conséquences.</p>
+<p class="tag">Savoir dire laquelle vous choisiriez, et pourquoi, vaut mieux que de les réciter.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Les normes qui font la différence à l'oral</h3>
+<ul class="muted">
+<li><b>ISO 19011</b> — lignes directrices pour l'audit des systèmes de management. À citer dès qu'on parle audit interne.</li>
+<li><b>ISO 31000</b> — management du risque : principes et lignes directrices, utile pour articuler QHSE et risque global.</li>
+<li><b>ISO 50001</b> — management de l'énergie, souvent associé à l'ISO 14001 dans l'industrie.</li>
+<li><b>ISO 20400</b> — achats responsables, le prolongement naturel de l'ISO 26000.</li>
+<li><b>ISO 14064</b> — quantification et vérification des gaz à effet de serre, pour la partie climat.</li>
+</ul>
+</div>
+<div class="card tint">
+<h3 style="margin-top:0">La règle des trois phrases</h3>
+<p style="margin-bottom:0">Face à un ingénieur, ne cherchez pas à rivaliser sur la technique pure : opposez la chaîne « fait, exigence, cause, action, preuve », un chiffre, et une conséquence pour l'entreprise. Trois phrases justes valent un cours.</p>
+</div>
+</section>
+<section class="vue" id="v-coach">
+<h2>Le coach</h2>
+<div class="card" id="coachbox"></div>
+<div class="card">
+<h3 style="margin-top:0">Votre engagement</h3>
+<p class="muted">Choisissez l'heure à laquelle vous voulez être rappelé. Le rappel fonctionne quand l'application est ouverte ou installée sur l'écran d'accueil.</p>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<input type="time" id="rtime" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:15px">
+<button class="btn" id="rnotif">Activer les rappels</button>
+</div>
+<p class="tag" id="rstate" style="margin-top:8px"></p>
+</div>
+<div class="card tint">
+<h3 style="margin-top:0">Les règles que vous avez fixées</h3>
+<ul class="muted" style="margin-bottom:0">
+<li>Vingt minutes de relecture chaque soir de cours, sans exception.</li>
+<li>Un quiz par jour, même court.</li>
+<li>Un cas vidéo par semaine, réponses ouvertes avant de lire la correction.</li>
+<li>Si vous manquez deux jours, vous reprenez le lendemain sans rattraper en bloc.</li>
+</ul>
+</div>
+</section>
+<section class="vue" id="v-ressources">
+<h2>La crème des ressources</h2>
+<p class="muted">Cinq sources suffisent. Le reste est du bruit.</p>
+<div class="card"><h3 style="margin-top:0">1. INRS</h3><p class="muted">inrs.fr — la référence française en prévention : fiches de risque par métier, méthodes d'analyse (arbre des causes), valeurs limites d'exposition. Gratuit, à jour, et c'est ce que citent les formateurs.</p></div>
+<div class="card"><h3 style="margin-top:0">2. Légifrance</h3><p class="muted">legifrance.gouv.fr — le Code du travail, partie santé-sécurité (articles R.4227 et suivants) et le Code de l'environnement. Toujours citer l'article, jamais « la loi dit que ».</p></div>
+<div class="card"><h3 style="margin-top:0">3. ISO.org et AFNOR</h3><p class="muted">iso.org pour les aperçus officiels des normes (9001, 14001, 45001, 22000), afnor.fr pour les normes et la veille. Lire l'aperçu gratuit avant d'acheter.</p></div>
+<div class="card"><h3 style="margin-top:0">4. France Compétences</h3><p class="muted">francecompetences.fr — la fiche RNCP de la certification : blocs de compétences, modalités d'évaluation, voies d'accès. C'est le document qui dit exactement ce que le jury évalue.</p></div>
+<div class="card"><h3 style="margin-top:0">5. Le site MASE</h3><p class="muted">mase.asso.fr — le référentiel et ses cinq axes, utile parce que beaucoup d'entreprises industrielles le demandent à côté de l'ISO 45001.</p></div>
+<div class="card tint"><h3 style="margin-top:0">La règle qui vaut plus que tout</h3><p style="margin-bottom:0">Une réponse QHSE se construit toujours de la même façon : le fait, l'exigence, la cause, l'action, la preuve. Si vous tenez cette chaîne, vous n'êtes jamais pris au dépourvu, même sur un sujet que vous n'avez pas révisé.</p></div>
+</section>
+
+</main>
+
+<nav class="tabs" id="tabs">
+<button data-v="accueil" class="on"><i>◆</i>Accueil</button>
+<button data-v="planning"><i>▦</i>Planning</button>
+<button data-v="methode"><i>▤</i>Méthode</button>
+<button data-v="normes"><i>❖</i>Normes</button>
+<button data-v="lexique"><i>⌕</i>Lexique</button>
+<button data-v="quiz"><i>✎</i>Quiz</button>
+<button data-v="cas"><i>▶</i>Cas</button>
+<button data-v="expert"><i>⤴</i>Expert</button>
+<button data-v="coach"><i>◎</i>Coach</button>
+<button data-v="ressources"><i>★</i>Sources</button>
+</nav>
+
+<script>
+var DATA = {"fiches":[{"id":"iso9001","code":"ISO 9001","titre":"Management de la qualité","couleur":"#1f7a8c","edition":"Édition 2026, publiée le 16 septembre 2026 ; elle remplace l'édition 2015, désormais annulée.","alerte":"Votre formation peut encore s'appuyer sur la version 2015 pendant la période de transition. Demandez au formateur quelle édition sert de référence : les deux circulent en 2026-2027.","but":"Démontrer la capacité à fournir régulièrement un produit ou service conforme aux exigences du client et aux exigences légales, et viser sa satisfaction.","principes":["Approche processus : découper l'activité en processus avec entrées, activités, sorties et indicateurs","PDCA sur chaque processus et sur le système entier","Orientation client, leadership, implication du personnel, amélioration continue","Gestion des risques et des opportunités"],"examen":["Citer les principes de management de la qualité et donner un exemple de processus","Distinguer non-conformité, action corrective et amélioration","Expliquer la revue de direction : entrées et sorties"],"question":"Dans votre entreprise, quel processus produit le plus de non-conformités et comment le mesure-t-on ?","refs":[{"t":"Fiche ISO 9001:2015 (annulée) sur iso.org","u":"https://www.iso.org/fr/standard/62085.html"},{"t":"Liste des normes de management en vigueur","u":"https://www.iso.org/management-system-standards-list.html"}]},{"id":"iso14001","code":"ISO 14001","titre":"Management environnemental","couleur":"#2f7d4f","edition":"Édition 2026, publiée en avril 2026 ; elle remplace l'édition 2015.","alerte":"Même remarque que pour l'ISO 9001 : vérifiez avec le formateur l'édition utilisée en cours.","but":"Améliorer la performance environnementale : maîtriser les impacts liés aux activités, produits et services, et respecter les obligations de conformité.","principes":["Analyse environnementale : identifier les aspects et évaluer les impacts","Hiérarchie : éviter, réduire, réutiliser, traiter, éliminer","Obligations de conformité et veille réglementaire tenue à jour","Situations d'urgence : prévention et préparation (déversement, incendie, fuite)"],"examen":["Différencier aspect et impact environnemental","Citer trois aspects significatifs d'un site industriel","Savoir où se trouve la veille réglementaire et qui la tient"],"question":"Quels aspects environnementaux sont significatifs sur votre site, et sur quels critères l'avez-vous décidé ?","refs":[{"t":"ISO 14001 sur iso.org","u":"https://www.iso.org/fr/standard/14001.html"},{"t":"Liste des normes de management en vigueur","u":"https://www.iso.org/management-system-standards-list.html"}]},{"id":"iso45001","code":"ISO 45001","titre":"Santé et sécurité au travail","couleur":"#b8562b","edition":"Édition 2018, toujours en vigueur, avec un amendement « climat » publié en 2024. Une révision est annoncée, sans texte publié à ce jour.","alerte":"","but":"Prévenir les accidents du travail et les atteintes à la santé, en supprimant les dangers et en réduisant les risques, avec la participation des travailleurs.","principes":["Danger, risque, situation dangereuse : le vocabulaire à ne pas confondre","Hiérarchie des mesures : suppression, substitution, protection collective, protection individuelle","Participation et consultation des travailleurs, exigence forte de la norme","Enquête après accident et retour d'expérience"],"examen":["Expliquer la hiérarchie des mesures de prévention avec un exemple","Décrire une enquête d'accident en cinq étapes","Citer les documents obligatoires : DUERP, registre de sécurité"],"question":"Comment associez-vous les salariés à l'évaluation des risques dans votre entreprise ?","refs":[{"t":"ISO 45001:2018 sur iso.org","u":"https://www.iso.org/fr/standard/45001"},{"t":"INRS — évaluation des risques et DUERP","u":"https://www.inrs.fr/demarche/document-unique/ce-qu-il-faut-retenir.html"}]},{"id":"iso22000","code":"ISO 22000","titre":"Sécurité des denrées alimentaires","couleur":"#8a6d1f","edition":"Édition 2018, complétée par l'amendement 1 de 2024. Une révision est en préparation.","alerte":"","but":"Assurer la maîtrise des dangers liés aux aliments, de la réception des matières premières à la distribution, par une démarche HACCP structurée.","principes":["Programmes prérequis : hygiène, nettoyage, lutte contre les nuisibles, formation","HACCP : analyse des dangers, points critiques, limites critiques, surveillance, actions correctives","PRPo quand un danger doit être maîtrisé au niveau opérationnel","Traçabilité amont et aval, gestion des retraits et rappels"],"examen":["Distinguer PRP, PRPo et CCP","Donner un exemple de limite critique et de sa surveillance","Expliquer une procédure de retrait-rappel"],"question":"Quel serait le premier danger microbiologique à maîtriser dans votre activité ?","refs":[{"t":"ISO 22000:2018 sur iso.org","u":"https://www.iso.org/fr/standard/22000"}]},{"id":"mase","code":"MASE","titre":"Référentiel sécurité des entreprises","couleur":"#4a4e8c","edition":"Référentiel MASE, version 2024. Ce n'est pas une norme ISO : c'est un référentiel français, audité par des tiers.","alerte":"","but":"Structurer le management santé, sécurité et environnement d'une entreprise autour de cinq axes, avec un audit de certification puis des audits de suivi.","principes":["Axe 1 : engagement de la direction","Axe 2 : compétences et qualifications professionnelles","Axe 3 : organisation du travail (analyse des risques, préparation, réalisation, retour d'expérience)","Axe 4 : efficacité du système de management (audits, indicateurs)","Axe 5 : bilan et amélioration continue"],"examen":["Citer les cinq axes dans l'ordre","Expliquer la différence avec l'ISO 45001","Savoir ce qu'est un plan de prévention et quand il est requis"],"question":"Quel axe MASE est le plus faible dans une PME qui débute, et pourquoi ?","refs":[{"t":"Référentiel MASE 2024 (PDF officiel)","u":"https://mase-asso.fr/wp-content/uploads/2024/09/Referentiel-MASE-2024-V24092024-PORTRAIT.pdf"},{"t":"Site de l'association MASE","u":"https://mase-asso.fr/"}]},{"id":"iso26000","code":"ISO 26000","titre":"Responsabilité sociétale","couleur":"#7a3f6d","edition":"Édition 2010, toujours en vigueur. Lignes directrices : la norme n'est pas certifiable.","alerte":"","but":"Donner des lignes directrices pour intégrer la responsabilité sociétale : gouvernance, droits de l'homme, relations et conditions de travail, environnement, loyauté des pratiques, consommateurs, communautés.","principes":["Aucune certification possible : toute offre de certification ISO 26000 serait abusive","Sept questions centrales, dont les droits de l'homme et les conditions de travail","Utile pour la partie RSE d'un dossier QHSE","Souvent rapprochée de l'ISO 20400 sur les achats responsables"],"examen":["Dire pourquoi elle n'est pas certifiable","Relier RSE et QHSE dans un même système de management","Citer deux parties prenantes externes"],"question":"Quelle action RSE pourriez-vous proposer sans budget supplémentaire ?","refs":[{"t":"Découvrir ISO 26000 (document ISO, PDF)","u":"https://www.iso.org/files/live/sites/isoorg/files/store/fr/PUB100258_fr.pdf"}]}],"lexique":[["QHSE","Qualité, Hygiène, Sécurité, Environnement : les quatre domaines pilotés ensemble."],["SMQ","Système de management de la qualité : organisation, processus et documents qui garantissent la conformité."],["SMI","Système de management intégré : un seul système qui couvre qualité, sécurité et environnement."],["PDCA","Plan, Do, Check, Act : la roue de Deming de l'amélioration continue."],["Processus","Ensemble d'activités qui transforme des éléments d'entrée en résultats, avec des indicateurs."],["Procédure","Manière spécifiée d'accomplir une activité, écrite et maîtrisée."],["Non-conformité","Non-satisfaction d'une exigence, qu'elle soit client, réglementaire ou interne."],["Action corrective","Action pour éliminer la cause d'une non-conformité déjà survenue, afin qu'elle ne se reproduise pas."],["Action préventive","Action pour éviter qu'une non-conformité potentielle apparaisse."],["Audit","Examen méthodique et indépendant pour vérifier la conformité à un référentiel."],["Revue de direction","Réunion périodique où la direction évalue le système et décide des ressources et des axes."],["Indicateur","Mesure suivie dans le temps pour piloter : taux de conformité, nombre d'accidents, tonnes de déchets."],["Référentiel","Document de référence qui fixe les exigences : norme ISO, MASE, cahier des charges client."],["Certification","Attestation de conformité délivrée par un organisme tiers accrédité, pour trois ans en général."],["Danger","Source ou situation pouvant causer un dommage : un produit chimique, une hauteur, une machine."],["Risque","Combinaison de la probabilité d'un dommage et de sa gravité."],["Situation dangereuse","Configuration où une personne est exposée à un danger, sans dommage encore."],["Presqu'accident","Événement qui aurait pu causer un dommage : à déclarer, c'est une information gratuite."],["DUERP","Document unique d'évaluation des risques professionnels, obligatoire pour chaque unité de travail."],["EPI","Équipement de protection individuelle : casque, gants, chaussures, lunettes. Dernier rempart, jamais le premier."],["Permis de travail","Autorisation écrite avant un travail à risque : point chaud, hauteur, espace confiné, consignation."],["Consignation","Mise en sécurité des énergies (électrique, hydraulique, gaz) avant intervention, avec cadenas et vérification."],["Analyse des risques","Démarche d'identification des dangers et d'évaluation des risques, puis de définition des mesures."],["Arbre des causes","Méthode d'enquête après accident : remonter aux faits, puis aux causes, sans chercher un coupable."],["5 pourquoi","Technique simple pour remonter à la cause racine en demandant cinq fois pourquoi."],["QQOQCP","Quoi, Qui, Où, Quand, Comment, Pourquoi : grille de description complète d'une situation."],["Aspect environnemental","Élément des activités, produits ou services susceptible d'interagir avec l'environnement."],["Impact environnemental","Modification de l'environnement, négative ou bénéfique, résultant d'un aspect."],["HACCP","Analyse des dangers et maîtrise des points critiques : méthode de sécurité alimentaire."],["CCP","Point critique pour la maîtrise : étape où une limite critique doit être respectée (cuisson, froid)."],["PRP","Programme prérequis : hygiène, nettoyage, nuisibles, formation, base de la sécurité des aliments."],["Traçabilité","Capacité à retrouver l'historique d'un produit, amont et aval, en cas de retrait."],["Amélioration continue","Démarche permanente de progrès mesurée par des indicateurs et des revues."]],"quiz":[["Que signifie le P de PDCA ?",["Planifier","Produire","Protéger","Piloter"],0,"PDCA : Plan (planifier), Do (réaliser), Check (vérifier), Act (améliorer)."],["Quel domaine couvre l'ISO 9001 ?",["La qualité","L'environnement","La sécurité au travail","La sécurité alimentaire"],0,"ISO 9001 est la norme de management de la qualité, centrée sur la conformité et la satisfaction client."],["Quel domaine couvre l'ISO 14001 ?",["L'environnement","La qualité","L'hygiène alimentaire","Les achats"],0,"ISO 14001 traite du management environnemental et des impacts des activités."],["Quel domaine couvre l'ISO 45001 ?",["La santé et la sécurité au travail","La qualité","L'environnement","La responsabilité sociétale"],0,"ISO 45001 est la norme internationale de santé et sécurité au travail."],["L'ISO 26000 peut-elle être certifiée ?",["Non, c'est un guide de lignes directrices","Oui, pour trois ans","Oui, mais seulement en industrie","Oui, par un organisme accrédité"],0,"L'ISO 26000 n'est pas certifiable : elle donne des lignes directrices de responsabilité sociétale."],["Que signifie MASE ?",["Un référentiel français de management de la sécurité","Une norme ISO alimentaire","Un logiciel de gestion QHSE","Une certification européenne de qualité"],0,"MASE est un référentiel de management de la sécurité, né en France, audité par des tiers."],["Quelle est la différence entre danger et risque ?",["Le danger est la source du dommage, le risque combine probabilité et gravité","Ce sont des synonymes","Le risque est la source, le danger la probabilité","Le danger ne concerne que les machines"],0,"Un danger est une source potentielle de dommage ; le risque est la combinaison de la probabilité et de la gravité."],["Qu'est-ce qu'un presqu'accident ?",["Un événement qui aurait pu causer un dommage","Un accident sans arrêt de travail","Un accident déclaré tardivement","Une non-conformité documentaire"],0,"Le presqu'accident n'a pas causé de dommage, mais signale un danger réel : il faut le déclarer."],["Que fait une action corrective ?",["Elle supprime la cause d'une non-conformité constatée","Elle répare le produit non conforme","Elle prévoit un risque futur","Elle remplace un audit"],0,"L'action corrective traite la cause pour éviter la répétition ; la réparation traite l'effet."],["Qui réalise un audit interne ?",["L'organisme lui-même, par des auditeurs formés","Un organisme certificateur","Le client","L'inspection du travail"],0,"L'audit interne est réalisé par l'entreprise sur elle-même ; l'audit de certification est externe."],["À quoi sert une revue de direction ?",["Évaluer le système et décider des ressources et des axes","Remplacer les audits","Contrôler les salariés","Signer les contrats clients"],0,"C'est le moment où la direction examine les résultats et prend les décisions d'amélioration."],["Qu'est-ce qu'un aspect environnemental ?",["Un élément de l'activité susceptible d'interagir avec l'environnement","Une sanction administrative","Un rejet accidentel uniquement","Un indicateur financier"],0,"L'aspect est la cause (consommation d'eau) ; l'impact est la conséquence (épuisement de la ressource)."],["Dans la hiérarchie des mesures de prévention, que vient en premier ?",["Supprimer le danger","Donner un EPI","Former le salarié","Afficher une consigne"],0,"On supprime le danger, puis on substitue, puis protection collective, et l'EPI en dernier recours."],["Que protège en priorité un EPI ?",["Un seul travailleur, en dernier recours","L'ensemble du site","L'environnement","Les machines"],0,"L'EPI protège individuellement ; il ne remplace jamais une protection collective."],["Qu'est-ce qu'un permis de travail ?",["Une autorisation écrite avant un travail à risque","Un contrat de travail temporaire","Une habilitation électrique","Un ordre de mission"],0,"Il encadre les travaux à risque : point chaud, hauteur, espace confiné, consignation."],["Que signifie consigner une installation ?",["La mettre en sécurité et vérifier l'absence d'énergie","La réparer immédiatement","La déclarer en panne","La nettoyer"],0,"La consignation sépare les énergies, pose un cadenas et vérifie l'absence de tension ou de pression."],["Quel est le but de l'arbre des causes ?",["Comprendre les faits et causes d'un accident, sans chercher un coupable","Désigner le responsable","Calculer le coût","Préparer un procès"],0,"L'arbre des causes est une méthode d'enquête factuelle, utilisée notamment par l'INRS."],["À quoi sert la technique des 5 pourquoi ?",["Remonter à la cause racine d'un problème","Classer les déchets","Calculer un taux de fréquence","Rédiger une procédure"],0,"En demandant pourquoi successivement, on passe du symptôme à la cause racine."],["Que signifie l'acronyme QQOQCP ?",["Quoi, Qui, Où, Quand, Comment, Pourquoi","Qualité, Quantité, Organisation, Contrôle, Prévention","Qui, Quand, Où, Quoi, Combien, Pourquoi","Quatre Questions, Une Conclusion, un Plan"],0,"C'est une grille de questionnement pour décrire complètement une situation."],["Le DUERP est-il obligatoire ?",["Oui, pour chaque unité de travail","Non, seulement au-dessus de 50 salariés","Non, c'est une bonne pratique","Oui, seulement en industrie"],0,"Le document unique d'évaluation des risques professionnels est obligatoire depuis 2001."],["Que signifie HACCP ?",["Analyse des dangers et maîtrise des points critiques","Hygiène et contrôle des cuisines","Habilitation au contrôle des produits","Haute autorité de contrôle des consommations"],0,"C'est la méthode de référence en sécurité des denrées alimentaires."],["Qu'est-ce qu'un CCP en sécurité alimentaire ?",["Une étape où une limite critique doit être respectée","Un produit chimique de nettoyage","Un type de contenant","Un contrôleur qualité"],0,"Le CCP est l'étape où la maîtrise est indispensable : cuisson, réfrigération, pasteurisation."],["Quelle est la différence entre PRP et PRPo ?",["Le PRP est un programme de base, le PRPo maîtrise un danger au niveau opérationnel","Ce sont des synonymes","Le PRP concerne l'environnement","Le PRPo remplace le CCP"],0,"Les PRP sont les fondamentaux d'hygiène ; les PRPo sont ciblés sur un danger identifié."],["Qu'est-ce qu'une non-conformité ?",["La non-satisfaction d'une exigence","Un accident du travail","Un défaut de formation","Un retard de livraison"],0,"Une exigence peut être client, réglementaire ou interne : sa non-satisfaction est une non-conformité."],["Que mesure un indicateur de performance ?",["L'efficacité d'un processus dans le temps","Le chiffre d'affaires uniquement","Le nombre de salariés","La surface du site"],0,"Un bon indicateur est mesurable, suivi dans le temps et relié à un objectif."],["Qui délivre une certification ISO ?",["Un organisme tiers accrédité","L'entreprise elle-même","Le ministère du travail","La CARSAT"],0,"La certification est délivrée par un organisme indépendant accrédité, après audit."],["Que veut dire l'approche processus ?",["Piloter l'activité par processus avec entrées, sorties et indicateurs","Découper l'entreprise par services","Externaliser les activités","Supprimer les procédures"],0,"L'approche processus est un principe central de l'ISO 9001."]],"cas":[{"id":"cas1","video":"cas1.mp4","titre":"La sortie de secours obstruée","couleur":"#b8562b","contexte":"Visite de sécurité dans un atelier de conditionnement. Deux palettes de cartons vides sont stockées devant la porte de secours nord, qui donne sur le parking. Le responsable d'équipe explique que c'est temporaire, le temps de la livraison. L'atelier tourne en deux équipes, 34 personnes.","questions":[["Quelle est la non-conformité précise, et quel texte la vise ?","La sortie de secours doit rester dégagée en permanence : c'est une exigence de l'article R.4227-4 du Code du travail et du règlement de sécurité incendie. Obstruction = non-conformité majeure, car elle supprime un moyen d'évacuation pour 34 personnes."],["Quelles causes possibles, au-delà du manque de place ?","Absence de zone de stockage définie, livraison non planifiée, pas de marquage au sol, tolérance ancienne devenue habitude, absence de contrôle quotidien, consigne non connue des deux équipes."],["Quelles actions, et comment vérifier qu'elles tiennent ?","Dégagement immédiat, marquage au sol de la zone interdite, zone de stockage tampon identifiée, contrôle intégré à la ronde de chaque prise de poste, point à l'ordre du jour de la revue de direction, photo au registre de sécurité."]],"attendu":"Le jury attend que vous distinguiez le constat, la cause et l'action, et que vous proposiez un contrôle durable plutôt qu'un simple rangement.","refs":[{"t":"Code du travail, article R.4227-4 (Légifrance)","u":"https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018532137"},{"t":"Code du travail numérique, R4227-4","u":"https://code.travail.gouv.fr/code-du-travail/r4227-4"}]},{"id":"cas2","video":"cas2.mp4","titre":"Le fût sans bac de rétention","couleur":"#2f7d4f","contexte":"Zone de dépotage d'un site industriel. Un fût de 200 litres de solvant est posé au sol, à côté de la bouche d'égout pluvial, sans bac de rétention. Le bon de livraison indique un produit classé dangereux pour le milieu aquatique. Il pleut depuis le matin.","questions":[["Quel aspect environnemental et quel impact identifiez-vous ?","Aspect : stockage et manipulation de produit chimique liquide. Impact : pollution du réseau pluvial puis du milieu naturel, atteinte à la faune et à la flore, coût de dépollution et risque pénal."],["Quelles mesures immédiates et quelles mesures de fond ?","Immédiat : arrêt du dépotage, mise sur rétention, obturation de l'aval d'égout, vérification de l'absence d'écoulement. Fond : rétention normalisée pour tout contenant, kit antipollution à proximité, formation des caristes, plan de prévention des pollutions, exercice de déversement annuel."],["Comment prouver que le système fonctionne ?","Indicateurs : nombre de contrôles de rétention, taux de conformité des stockages, comptes rendus d'exercice, analyse des presqu'accidents, vérification lors de l'audit interne."]],"attendu":"On attend la chaîne complète : identification de l'aspect, évaluation de l'impact, mesure immédiate, mesure corrective, preuve par indicateur.","refs":[{"t":"INRS — évaluation des risques et document unique","u":"https://www.inrs.fr/demarche/document-unique/ce-qu-il-faut-retenir.html"},{"t":"Ministère du Travail — dossier DUERP","u":"https://travail-emploi.gouv.fr/le-document-unique-devaluation-des-risques-professionnels-duerp"}]},{"id":"cas3","video":"cas3.mp4","titre":"Le cariste et le piéton","couleur":"#4a4e8c","contexte":"Un chariot élévateur recule pour se positionner devant un quai. Un intérimaire traverse la zone à ce moment, casque antibruit sur les oreilles et téléphone à la main. Le cariste freine, personne n'est touché. L'intérimaire repart sans rien dire.","questions":[["Comment qualifiez-vous l'événement ?","C'est un presqu'accident, donc une information précieuse : aucun dommage, mais un danger avéré. Il doit être déclaré et analysé, pas laissé sans suite."],["Quelles causes, en distinguant les familles ?","Matériel : angle mort, absence de miroir ou de caméra, avertisseur de recul peut-être inaudible. Organisation : cheminement piéton non tracé, coactivité non gérée, accueil sécurité de l'intérimaire insuffisant. Humain : téléphone en zone de circulation, protection auditive isolante."],["Quelles actions, et comment mesurer l'effet ?","Séparation des flux par marquage et barrières, règles de circulation et de vitesse, zone de croisement interdite, formation et permis cariste vérifiés, accueil sécurité renforcé pour les intérimaires, campagne sur le téléphone en zone. Mesure : nombre de presqu'accidents déclarés, contrôles inopinés, observations de comportement."]],"attendu":"Le point clé est de traiter la coactivité et l'organisation du travail, pas seulement de rappeler à l'intérimaire qu'il doit regarder.","refs":[{"t":"INRS — la méthode de l'arbre des causes (ED 6163)","u":"https://www.inrs.fr/media.html?refINRS=ED+6163"}]},{"id":"cas4","video":"cas4.mp4","titre":"La pièce marquée en bout de ligne","secteur":"Industrie mécanique","couleur":"#8a6d1f","contexte":"Fin de ligne d'usinage. Une contrôleuse prélève une pièce dans le bac de sortie : une rayure et une bavure sont visibles sur la portée. Elle la met dans le bac rouge et note le lot sur sa feuille. Le chef d'équipe demande si l'on peut « rattraper » la pièce plutôt que bloquer le lot.","questions":[["Qu'est-ce qu'une non-conformité, ici ?","Un écart entre ce qui est exigé et ce qui est constaté. L'exigence vient du plan, de la spécification client ou de la norme interne : la portée doit être lisse, sans bavure. La non-conformité doit être enregistrée : référence, lot, quantité, opérateur, date."],["Faut-il traiter la pièce ou la cause ?","Les deux, dans cet ordre. Immédiatement : isoler et identifier le lot, ne pas le mélanger au reste. Ensuite : chercher la cause avec les 5 pourquoi ou le diagramme d'Ishikawa (outil émoussé, réglage, matière, méthode), puis engager une action corrective et vérifier son efficacité."],["Quels indicateurs suivre ?","Taux de non-conformité par lot, coût de non-qualité (retouches, rebuts, tri), délai de traitement des fiches, taux de récidive sur la même cause."]],"attendu":"Le jury veut voir la différence entre correction (isoler, retoucher) et action corrective (supprimer la cause), et une preuve chiffrée.","refs":[{"t":"Liste des normes de management ISO","u":"https://www.iso.org/management-system-standards-list.html"}]},{"id":"cas5","video":"cas5.mp4","titre":"L'audit interne qui dérange","secteur":"Industrie, tertiaire","couleur":"#4a4e8c","contexte":"Audit interne dans un atelier. L'auditeur demande la fiche de vie d'une machine. Le responsable d'équipe hésite, se lève, cherche dans un classeur, puis revient avec un document daté de deux ans. Il explique que la mise à jour se fait « quand on a le temps ».","questions":[["Quel est le but d'un audit interne ?","Vérifier que le système est conforme aux exigences et qu'il est efficace. L'audit ne juge pas les personnes : il constate des faits, avec des preuves, et alimente l'amélioration continue."],["Comment qualifier ce constat ?","Écart documentaire : le document existe mais n'est pas tenu à jour. À coter selon la grille de l'entreprise (mineur ou majeur, selon l'impact sur la maîtrise). Il faut une fiche d'écart : constat, exigence, preuve, cotation."],["Que doit faire l'auditeur, et que doit faire l'audité ?","L'auditeur questionne, écoute, prend des preuves et reste impartial ; il ne donne pas de solution pendant l'audit. L'audité reconnaît le fait, propose une action corrective avec un pilote et une date, puis démontre la clôture lors du suivi."]],"attendu":"On attend la posture d'auditeur : des faits, pas des jugements ; et un plan d'action daté, pas une promesse.","refs":[{"t":"Liste des normes de management ISO (dont l'audit)","u":"https://www.iso.org/management-system-standards-list.html"}]},{"id":"cas6","video":"cas6.mp4","titre":"Douze degrés dans la chambre froide","secteur":"Restauration, agroalimentaire","couleur":"#2f7d4f","contexte":"Cuisine de restauration collective. Le cuisinier sort un bac de volaille crue de la chambre froide et le pose sur le plan de travail. L'écran mural affiche 12,4 °C. Un collègue montre l'écran, puis le bac.","questions":[["Que révèle cet affichage ?","Une rupture de la chaîne du froid : la température de conservation n'est plus assurée. Le produit devient suspect et ne peut pas être considéré comme sûr sans décision formalisée."],["Que fait-on du produit ?","On ne le remet pas simplement au froid et on ne le recongèle pas. On l'isole, on l'identifie, on relève l'historique de température, on applique la procédure du plan de maîtrise sanitaire et on fait décider par le responsable qualité. Tout est tracé."],["Quelles causes et quelles actions ?","Porte mal fermée, joint usé, dégivrage, surcharge, panne, coupure. Actions : relevés de température deux fois par jour, alarme, maintenance préventive, contrôle des joints, formation, procédure de gestion des ruptures."]],"attendu":"Le réflexe attendu : isoler, tracer, décider selon la procédure, jamais « remettre au froid et oublier ».","refs":[]},{"id":"cas7","video":"cas7.mp4","titre":"Le garde-corps manquant","secteur":"Bâtiment et travaux publics","couleur":"#b8562b","contexte":"Deuxième niveau d'un immeuble en construction. Un compagnon chargé d'un sac d'outils longe une trémie dont une section de garde-corps a été déposée pour livrer du matériel. Un collègue, en contrebas, lui crie et pointe la zone.","questions":[["Quel risque, et quelle mesure de prévention ?","Chute de hauteur, risque grave. La protection collective (garde-corps, filet, plancher) passe avant tout. Le harnais n'est qu'un dernier recours quand la protection collective est impossible, avec point d'ancrage et mode opératoire."],["Que fait-on tout de suite ?","Arrêt de la zone, interdiction d'accès, remise en place du garde-corps ou bâchage de la trémie, information de l'équipe et du coordonnateur sécurité."],["Où se situent les causes profondes ?","Organisation : dépose non replacée, circulation non tracée, livraison mal planifiée, coordination entre corps d'état. La cause n'est pas « l'inattention » du compagnon."]],"attendu":"La hiérarchie des mesures de prévention doit être citée dans l'ordre, et la cause cherchée du côté de l'organisation.","refs":[{"t":"Code du travail, principes généraux de prévention (L.4121-3)","u":"https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043893923"}]},{"id":"cas8","video":"cas8.mp4","titre":"La patiente soulevée à deux bras","secteur":"Santé, médico-social","couleur":"#1f7a8c","contexte":"Chambre d'hôpital. Une soignante se penche pour remonter seule une patiente dans le lit, en tirant le drap. Une collègue s'arrête sur le seuil, lève la main et montre le rail de la grue au plafond.","questions":[["Quel est le risque principal ?","Troubles musculo-squelettiques : lombalgies, atteintes de l'épaule. La manutention manuelle répétée des patients est l'une des premières causes d'accident et de maladie professionnelle dans le secteur."],["Que prévoit la prévention ?","Éviter la manutention manuelle : aides mécaniques (grue, lève-personne, lit réglable), travail à deux, évaluation des risques par unité de soins, formation gestes et postures, information des patients."],["Que faire au quotidien ?","Vérifier la disponibilité du matériel, régler la hauteur du lit, anticiper avec le patient, signaler toute situation dangereuse, et déclarer les douleurs précoces plutôt que d'attendre."]],"attendu":"On attend le réflexe « aide technique d'abord », et non un simple rappel de « bien se positionner ».","refs":[]},{"id":"cas9","video":"cas9.mp4","titre":"La nuque à midi","secteur":"Tertiaire, bureaux","couleur":"#7a3f6d","contexte":"Open space. Une salariée travaille sur un ordinateur portable posé à plat, épaules remontées, tête avancée, et se masse la nuque. Un collègue vient l'aider : il surélève l'écran et règle la hauteur de l'assise.","questions":[["Quels risques identifiez-vous ?","TMS du cou, des épaules et du dos, fatigue visuelle, liés à la posture et à la durée devant l'écran. Le travail sur portable à plat est la cause matérielle évidente."],["Quelles mesures de prévention ?","Support d'écran ou écran externe, clavier et souris séparés, réglage du siège, pauses régulières, alternance des tâches, formation aux gestes, évaluation du poste."],["Que dit la réglementation sur le travail sur écran ?","L'employeur doit évaluer les risques, aménager le poste, informer et former les salariés, et organiser des pauses ou des changements de tâche. La surveillance médicale est adaptée à ce risque."]],"attendu":"Le point fort : relier un symptôme individuel à une organisation du travail et à des mesures collectives.","refs":[]},{"id":"cas10","video":"cas10.mp4","titre":"La sangle qui pend","secteur":"Transport et logistique","couleur":"#12756f","contexte":"Quai de chargement. Le chauffeur monte dans la semi-remorque et contrôle les palettes. Une sangle pend, non tendue. Il la tire, constate le jeu, redescend et se dirige vers le râtelier de sangles et de tendeurs.","questions":[["Quel risque si le camion part ainsi ?","Déplacement de la charge au freinage ou en virage, chute de palettes, renversement, accident pour le conducteur ou les autres usagers. L'arrimage fait partie de la sécurité du chargement, pas du confort."],["Quelles vérifications avant le départ ?","État des sangles et tendeurs, nombre et position, tension, résistance adaptée au poids, répartition de la charge, conformité du chargement et du plan d'arrimage."],["Qui est responsable ?","Le chargeur qui constitue la charge, le donneur d'ordre qui fixe les règles, et le conducteur qui vérifie avant de partir. Une responsabilité partagée, avec des preuves écrites."]],"attendu":"Montrer que le contrôle avant départ est un acte de prévention traçable, et que la responsabilité n'est pas seulement celle du conducteur.","refs":[{"t":"INRS — dossier transport et logistique","u":"https://www.inrs.fr/metiers/transport-logistique.html"}]}]};
+var KEY='qhse_progress_v1';
+var prog=JSON.parse(localStorage.getItem(KEY)||'{"fiches":[],"cas":[],"best":0,"rituel":[]}');
+function save(){localStorage.setItem(KEY,JSON.stringify(prog));}
+
+// tabs
+var tabs=document.querySelectorAll('nav.tabs button');
+for(var i=0;i<tabs.length;i++){tabs[i].onclick=function(){
+  for(var j=0;j<tabs.length;j++){tabs[j].classList.remove('on');}
+  this.classList.add('on');
+  var vs=document.querySelectorAll('.vue');
+  for(var k=0;k<vs.length;k++){vs[k].classList.remove('on');}
+  document.getElementById('v-'+this.getAttribute('data-v')).classList.add('on');
+  window.scrollTo(0,0);
+};}
+
+// planning réel (portail IFOCOP, semaines 51 et 52)
+var PLAN=[
+{d:'2026-12-15',jour:'Mardi 15 décembre',sem:51,code:'Rentrée',titre:'Journée d\'intégration',detail:'Présentation de chacun en une minute, contrat, prise en main du LMS.',qui:'Dominique BOSSET',mode:'Présentiel',soir:'Parcourir le lexique, cinq mots au hasard, et noter votre objectif en une phrase.'},
+{d:'2026-12-16',jour:'Mercredi 16 décembre',sem:51,code:'FCT QUAL · J1',titre:'Positionner la fonction qualité',detail:'Les enjeux, les organisations structurées, la place du responsable QHSE dans l\'entreprise.',qui:'Mohamed EL MAHDI et Mounir SIBY',mode:'Présentiel',soir:'Lire la fiche ISO 9001, puis le quiz de cinq questions sur la qualité.'},
+{d:'2026-12-17',jour:'Jeudi 17 décembre',sem:51,code:'EME · J1',titre:'Réaliser la recherche documentaire',detail:'Où trouver les textes, comment vérifier une source, comment tenir une veille.',qui:'Shaun NAT-HADJAD',mode:'Présentiel',soir:'Fiche ISO 14001, et les mots « veille réglementaire » et « référentiel » dans le lexique.'},
+{d:'2026-12-18',jour:'Vendredi 18 décembre',sem:51,code:'DAO · APA1',titre:'Diagnostiquer et bâtir un plan d\'actions',detail:'Partir d\'un écart constaté, remonter à la cause, choisir les actions et les rendre mesurables.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 1, la sortie de secours obstruée, avec les trois questions et les 5 pourquoi.'},
+{d:'2026-12-22',jour:'Mardi 22 décembre',sem:52,code:'FCT QUAL · J2',titre:'La fonction qualité, jour 2',detail:'Suite du module : processus, documentation et animation de la qualité au quotidien.',qui:'Mounir SIBY',mode:'Présentiel',soir:'Relire la fiche ISO 9001 de la semaine passée, puis le quiz de dix questions.'},
+{d:'2026-12-23',jour:'Mercredi 23 décembre',sem:52,code:'DAO · APA2',titre:'Le plan d\'actions, jour 2',detail:'Piloter les actions, suivre les indicateurs et prouver l\'efficacité.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 3, le cariste et le piéton, puis préparer la classe virtuelle du lendemain.'},
+{d:'2026-12-24',jour:'Jeudi 24 décembre',sem:52,code:'RSE',titre:'Sensibilisation à la responsabilité sociétale',detail:'Les sept questions centrales, les parties prenantes, ce que la RSE change dans un système QHSE.',qui:'Rémi ACOUDA',mode:'Classe virtuelle · LMS',soir:'Fiche ISO 26000, un cas au choix, et les notes de la semaine rangées.'}
+];
+function isoToday(){var n=new Date(),m=n.getMonth()+1,d=n.getDate();return n.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d;}
+function planFind(dt){for(var i=0;i<PLAN.length;i++){if(PLAN[i].d===dt){return PLAN[i];}}return null;}
+function drawAuj(){
+  var el=document.getElementById('auj');if(!el){return;}
+  var p=planFind(isoToday()),h='';
+  if(p){
+    h='<div class="pill">Aujourd\'hui</div><h3 style="margin:8px 0 4px">'+p.code+' · '+p.titre+'</h3>';
+    h+='<p style="margin-bottom:6px">'+p.detail+'</p>';
+    h+='<div class="tag">9h–12h et 13h–17h · '+p.qui+' · '+p.mode+'</div>';
+    h+='<div class="exp" style="margin:8px 0 0"><b>Ce soir :</b> '+p.soir+'</div>';
+  }else{
+    var nxt=null;
+    for(var i=0;i<PLAN.length;i++){if(PLAN[i].d>isoToday()){nxt=PLAN[i];break;}}
+    if(nxt){
+      h='<div class="pill">Prochaine séance</div><h3 style="margin:8px 0 4px">'+nxt.jour+' · '+nxt.code+'</h3>';
+      h+='<p style="margin-bottom:6px">'+nxt.titre+'. '+nxt.detail+'</p>';
+      h+='<div class="tag">9h–12h et 13h–17h · '+nxt.qui+' · '+nxt.mode+'</div>';
+    }else{
+      h='<div class="pill">Planning</div><p style="margin:8px 0 0">Pas de cours aujourd\'hui sur les semaines 51 et 52.</p>';
+    }
+  }
+  el.innerHTML=h;
+}
+function drawSemaines(){
+  var el=document.getElementById('semaines');if(!el){return;}
+  var out='',weeks=[[51,'Semaine 51 · 14 → 18 décembre','Lundi 14 libre : pas de cours.'],[52,'Semaine 52 · 21 → 25 décembre','Lundi 21 et vendredi 25 libres.']];
+  for(var w=0;w<weeks.length;w++){
+    out+='<div class="card"><h3 style="margin-top:0">'+weeks[w][1]+'</h3>';
+    for(var i=0;i<PLAN.length;i++){
+      var p=PLAN[i];if(p.sem!==weeks[w][0]){continue;}
+      var today=p.d===isoToday();
+      out+='<div class="day'+(today?' today':'')+'">';
+      out+='<div class="when">'+p.jour+(today?' · aujourd\'hui':'')+'</div>';
+      out+='<div class="dh"><b>'+p.code+'</b> <span class="tag">9h–12h · 13h–17h</span></div>';
+      out+='<p style="margin:4px 0 6px">'+p.titre+'. '+p.detail+'</p>';
+      out+='<div class="tag">'+p.qui+' · '+p.mode+'</div>';
+      out+='<div class="exp" style="margin:8px 0 0"><b>Ce soir :</b> '+p.soir+'</div>';
+      out+='</div>';
+    }
+    out+='<p class="tag" style="margin-bottom:0">'+weeks[w][2]+'</p></div>';
+  }
+  el.innerHTML=out;
+}
+drawAuj();drawSemaines();
+
+// countdown
+function tick(){
+  var now=Date.now(),cur=null,nxt=null;
+  for(var i=0;i<PLAN.length;i++){
+    var s=new Date(PLAN[i].d+'T09:00:00+01:00').getTime(), e=new Date(PLAN[i].d+'T17:00:00+01:00').getTime();
+    if(now>=s&&now<e){cur=PLAN[i];}
+    if(s>now&&!nxt){nxt=PLAN[i];}
+  }
+  var c=document.getElementById('count');
+  if(!c){return;}
+  if(cur){c.innerHTML='<div><b>!</b><span>'+cur.code+'</span></div>';return;}
+  if(!nxt){c.innerHTML='<div><b>✓</b><span>Semaines 51-52 terminées</span></div>';return;}
+  var t=new Date(nxt.d+'T09:00:00+01:00').getTime()-now;
+  var d=Math.floor(t/86400000), hh=Math.floor(t%86400000/3600000), m=Math.floor(t%3600000/60000);
+  c.innerHTML='<div><b>'+d+'</b><span>jours</span></div><div><b>'+hh+'</b><span>heures</span></div><div><b>'+m+'</b><span>min</span></div>';
+}
+tick();setInterval(tick,30000);
+
+// stats
+function stats(){
+  var p1=Math.round(prog.fiches.length/DATA.fiches.length*100);
+  var p2=Math.round(prog.cas.length/DATA.cas.length*100);
+  document.getElementById('stats').innerHTML='<div class="stat"><b>'+prog.best+'/10</b><span>Meilleur score quiz</span></div><div class="stat"><b>'+prog.fiches.length+'/'+DATA.fiches.length+'</b><span>Fiches lues</span></div><div class="stat"><b>'+prog.cas.length+'/'+DATA.cas.length+'</b><span>Cas étudiés</span></div><div class="stat"><b>'+prog.rituel.length+'/5</b><span>Rituel de la semaine</span></div>';
+}
+var tips=["Un danger est une source de dommage, un risque est la probabilité que ce dommage arrive. Confondre les deux coûte des points à l'oral.","Toute réponse QHSE : le fait, l'exigence, la cause, l'action, la preuve.","L'EPI est le dernier rempart, jamais le premier : supprimer le danger passe avant.","Un presqu'accident est une information gratuite. Le déclarer, c'est déjà prévenir.","Une non-conformité n'est pas une faute : c'est un écart entre ce qui est exigé et ce qui est fait."];
+document.getElementById('tip').textContent=tips[Math.floor(Math.random()*tips.length)];
+
+// rituel
+var rituels=["Relire les notes du jour (20 min)","Une fiche norme mise à jour","Un cas vidéo analysé","Un quiz de 10 questions","Dix lignes sur le dossier professionnel"];
+function drawRituel(){
+  var h='';
+  for(var i=0;i<rituels.length;i++){
+    var c=prog.rituel.indexOf(i)>=0?' checked':'';
+    h+='<label class="lbl"><input type="checkbox" data-r="'+i+'"'+c+'>'+rituels[i]+'</label>';
+  }
+  document.getElementById('rituel').innerHTML=h;
+  var bs=document.querySelectorAll('#rituel input');
+  for(var j=0;j<bs.length;j++){bs[j].onchange=function(){
+    var n=parseInt(this.getAttribute('data-r'),10);
+    var k=prog.rituel.indexOf(n);
+    if(k>=0){prog.rituel.splice(k,1);}else{prog.rituel.push(n);}
+    save();if(this.checked){addXp(1);}stats();
+  };} 
+}
+drawRituel();
+
+// fiches
+function drawFiches(){
+  var h='';
+  for(var i=0;i<DATA.fiches.length;i++){
+    var f=DATA.fiches[i];
+    var lu=prog.fiches.indexOf(f.id)>=0?' ✓ lu':'';
+    h+='<details><summary style="color:'+f.couleur+'">'+f.code+' — '+f.titre+lu+'</summary>';
+    h+='<p style="margin-top:10px">'+f.but+'</p>';h+='<div class="tag" style="margin-bottom:8px">'+f.edition+'</div>';if(f.alerte){h+='<div class="exp" style="margin-top:0">'+f.alerte+'</div>';}h+='<h3>Ce que la norme exige</h3><ul>';
+    for(var j=0;j<f.principes.length;j++){h+='<li>'+f.principes[j]+'</li>';}
+    h+='</ul><h3>Ce qu\'on peut vous demander</h3><ul>';
+    for(var k=0;k<f.examen.length;k++){h+='<li>'+f.examen[k]+'</li>';}
+    h+='</ul><div class="exp"><b>Question type :</b> '+f.question+'</div>';
+    h+='<h3>Pour approfondir</h3><ul>';for(var r=0;r<f.refs.length;r++){h+='<li><a href="'+f.refs[r].u+'" target="_blank" rel="noopener">'+f.refs[r].t+'</a></li>';}h+='</ul>';h+='<button class="btn ghost" data-f="'+f.id+'">Marquer comme lue</button></details>';
+  }
+  document.getElementById('fiches').innerHTML=h;
+  var bs=document.querySelectorAll('#fiches button');
+  for(var m=0;m<bs.length;m++){bs[m].onclick=function(e){
+    e.preventDefault();
+    var id=this.getAttribute('data-f');
+    if(prog.fiches.indexOf(id)<0){prog.fiches.push(id);save();addXp(3);stats();drawFiches();}
+  };}
+}
+drawFiches();
+
+// lexique
+function drawLex(f){
+  var h='';
+  for(var i=0;i<DATA.lexique.length;i++){
+    var t=DATA.lexique[i];
+    if(f && t[0].toLowerCase().indexOf(f.toLowerCase())<0 && t[1].toLowerCase().indexOf(f.toLowerCase())<0){continue;}
+    h+='<div class="card" style="padding:11px 13px;margin-bottom:7px"><b>'+t[0]+'</b><div class="muted">'+t[1]+'</div></div>';
+  }
+  document.getElementById('lex').innerHTML=h||'<p class="muted">Aucun terme.</p>';
+}
+drawLex('');
+document.getElementById('q').oninput=function(){drawLex(this.value);};
+
+// quiz
+var qsel=[],qi=0,score=0,answered=false;
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function startQuiz(){
+  qsel=shuffle(DATA.quiz).slice(0,10);qi=0;score=0;answered=false;drawQ();
+}
+function drawQ(){
+  var box=document.getElementById('quizbox');
+  if(qi>=qsel.length){
+    if(score>prog.best){prog.best=score;save();stats();}
+    box.innerHTML='<div class="card"><h3 style="margin-top:0">Résultat : '+score+' / '+qsel.length+'</h3><p class="muted">'+(score>=8?'Solide. Passez aux cas vidéo.':score>=5?'Correct, mais relisez les fiches des questions manquées.':'Reprenez les fiches normes, puis refaites le quiz demain.')+'</p><button class="btn" id="again">Nouveau tirage</button></div>';
+    document.getElementById('again').onclick=startQuiz;return;
+  }
+  var q=qsel[qi];
+  var h='<div class="card"><div class="tag">Question '+(qi+1)+' / '+qsel.length+'</div><h3 style="margin-top:4px">'+q[0]+'</h3>';
+  for(var i=0;i<q[1].length;i++){h+='<button class="opt" data-i="'+i+'">'+q[1][i]+'</button>';}
+  h+='<div id="fb"></div></div>';
+  box.innerHTML=h;
+  var os=box.querySelectorAll('.opt');
+  for(var j=0;j<os.length;j++){os[j].onclick=function(){
+    if(answered){return;}answered=true;
+    var pick=parseInt(this.getAttribute('data-i'),10);
+    var good=q[2];
+    var all=box.querySelectorAll('.opt');
+    for(var k=0;k<all.length;k++){
+      var idx=parseInt(all[k].getAttribute('data-i'),10);
+      if(idx===good){all[k].classList.add('good');}
+      else if(idx===pick){all[k].classList.add('bad');}
+    }
+    if(pick===good){score++;addXp(2);}
+    document.getElementById('fb').innerHTML='<div class="exp">'+q[3]+'</div><button class="btn" id="next">Question suivante</button>';
+    document.getElementById('next').onclick=function(){qi++;answered=false;drawQ();};
+  };} 
+}
+startQuiz();
+
+// cas
+function drawCas(){
+  var h='';
+  for(var i=0;i<DATA.cas.length;i++){
+    var c=DATA.cas[i];
+    h+='<div class="card"><div class="pill" style="background:'+c.couleur+'22;color:'+c.couleur+'">Mise en situation '+(i+1)+'</div>';
+    h+='<h3 style="margin-top:8px">'+c.titre+'</h3>';
+    h+='<video controls playsinline preload="metadata" src="'+c.video+'"></video>';
+    h+='<p class="muted">'+c.contexte+'</p>';
+    for(var j=0;j<c.questions.length;j++){
+      h+='<details style="margin-top:8px"><summary>'+c.questions[j][0]+'</summary><p class="muted" style="margin-top:8px">'+c.questions[j][1]+'</p></details>';
+    }
+    h+='<div class="exp"><b>Ce que le jury attend :</b> '+c.attendu+'</div>';
+    if(c.refs){h+='<ul style="margin-top:6px">';for(var r=0;r<c.refs.length;r++){h+='<li><a href="'+c.refs[r].u+'" target="_blank" rel="noopener">'+c.refs[r].t+'</a></li>';}h+='</ul>';}h+='<button class="btn ghost" data-c="'+c.id+'">J\'ai étudié ce cas</button></div>';
+  }
+  document.getElementById('casbox').innerHTML=h;
+  var bs=document.querySelectorAll('#casbox button');
+  for(var m=0;m<bs.length;m++){bs[m].onclick=function(){
+    var id=this.getAttribute('data-c');
+    if(prog.cas.indexOf(id)<0){prog.cas.push(id);save();addXp(6);stats();}
+    this.textContent='Étudié ✓';this.classList.remove('ghost');
+  };}
+}
+drawCas();
+stats();
+
+
+// ---------- progression ludique ----------
+prog.xp=prog.xp||0;
+var LEVELS=[[0,'Découverte'],[25,'Apprenti'],[70,'Confirmé'],[140,'Expert'],[220,'Prêt pour le jury']];
+function level(){var l=LEVELS[0];for(var i=0;i<LEVELS.length;i++){if(prog.xp>=LEVELS[i][0]){l=LEVELS[i];}}return l;}
+function nextLevel(){for(var i=0;i<LEVELS.length;i++){if(prog.xp<LEVELS[i][0]){return LEVELS[i];}}return null;}
+function addXp(n){prog.xp=(prog.xp||0)+n;save();drawXp();stats();}
+function drawXp(){
+  var l=level(),nx=nextLevel(),base=l[0],top=nx?nx[0]:l[0]+60;
+  var pct=nx?Math.min(100,Math.round((prog.xp-base)/(top-base)*100)):100;
+  document.getElementById('xpcard').innerHTML='<div class="lvl">Niveau</div><b>'+l[1]+'</b><div class="xpbar"><i style="width:'+pct+'%"></i></div><div class="muted" style="color:#cfe6e1">'+prog.xp+' points'+(nx?' · encore '+(nx[0]-prog.xp)+' avant « '+nx[1]+' »':' · niveau maximum')+'</div>';
+}
+var DEFIS=['Expliquez à voix haute la différence entre danger et risque, en trente secondes.','Choisissez une norme et racontez-la en trois phrases, sans notes.','Prenez un objet de votre quotidien et décrivez son aspect environnemental.','Trouvez un presqu\'accident dans votre entourage et décrivez ce qui l\'a évité.','Récitez les cinq axes MASE dans l\'ordre, puis dans le désordre.','Dessinez la roue PDCA et placez trois exemples concrets.','Expliquez la hiérarchie des mesures de prévention avec un exemple de votre ancien travail.','Faites un quiz sans regarder les explications, puis relisez seulement les erreurs.','Écrivez la chaîne fait, exigence, cause, action, preuve sur une situation réelle.','Relisez une fiche, puis fermez-la et récitez-la en une minute.'];
+function drawDefi(){
+  var n=new Date();var seed=n.getFullYear()*372+n.getMonth()*31+n.getDate();
+  var d=DEFIS[seed%DEFIS.length];
+  document.getElementById('defi').innerHTML='<div class="pill">Défi du jour · 5 points</div><p style="margin-top:8px">'+d+'</p><button class="btn ghost" id="defibtn">Défi relevé</button>';
+  document.getElementById('defibtn').onclick=function(){var k='defi_'+dayKey();if(localStorage.getItem(k)){this.textContent='Déjà validé aujourd\'hui';return;}localStorage.setItem(k,'1');addXp(5);this.textContent='Bravo ✓';this.classList.add('pop');};
+}
+
+// ---------- coach ----------
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+prog.visits=prog.visits||{};
+prog.firstSeen=prog.firstSeen||dayKey();
+var lastBefore=prog.lastVisit||null;
+prog.visits[dayKey()]=(prog.visits[dayKey()]||0)+1;
+prog.lastVisit=dayKey();
+save();
+function daysBetween(a,b){var x=new Date(a+'T12:00:00'),y=new Date(b+'T12:00:00');return Math.round((y-x)/86400000);}
+function streak(){var n=0,d=new Date();for(var i=0;i<400;i++){var k=dayKey(d);if(prog.visits[k]){n++;}else if(i>0){break;}d=new Date(d.getTime()-86400000);}return n;}
+function weekCount(){var n=0,d=new Date();for(var i=0;i<7;i++){if(prog.visits[dayKey(d)]){n++;}d=new Date(d.getTime()-86400000);}return n;}
+function drawCoach(){
+  var ds=lastBefore?daysBetween(lastBefore,dayKey()):0;
+  var st=streak(),wk=weekCount();
+  var msg,tone;
+  if(ds>=4){tone='#b8562b';msg='<b>'+ds+' jours sans ouvrir l\'application.</b> Ce n\'est pas une catastrophe, c\'est un signal : vous êtes en train de perdre le fil. Reprenez par une seule chose, un quiz de dix questions, maintenant, et notez la date de reprise.';}
+  else if(ds===3){tone='#b8562b';msg='<b>Trois jours d\'absence.</b> Le rythme se perd au troisième jour. Vingt minutes ce soir, une fiche norme, et vous êtes de retour.';}
+  else if(ds===2){tone='#9a7b2f';msg='<b>Deux jours sans passer.</b> C\'est le moment où l\'on décroche. Un quiz suffit pour rester dans le jeu.';}
+  else if(wk<3){tone='#9a7b2f';msg='Vous êtes venu '+wk+' fois cette semaine. L\'objectif est de cinq jours. Il reste de la place.';}
+  else if(wk>=5&&st>=3){tone='#12756f';msg='<b>'+st+' jours d\'affilée, '+wk+' jours cette semaine.</b> C\'est exactement ce rythme qui fait la différence. Continuez sans forcer.';}
+  else {tone='#12756f';msg='Rythme correct : '+wk+' jours cette semaine. Tenez le cap.';}
+  var act=prog.fiches.length+prog.cas.length;
+  var h2='<div style="border-left:3px solid '+tone+';padding-left:12px;margin-bottom:14px">'+msg+'</div>';
+  h2+='<div class="grid2"><div class="stat"><b>'+st+'</b><span>Série en cours</span></div><div class="stat"><b>'+wk+'/5</b><span>Jours cette semaine</span></div><div class="stat"><b>'+act+'</b><span>Fiches et cas validés</span></div><div class="stat"><b>'+prog.best+'/10</b><span>Meilleur quiz</span></div></div>';
+  if(prog.best<6){h2+='<div class="exp" style="margin-top:14px">Tant que le quiz reste sous 6 sur 10, ne passez pas aux cas : consolidez d\'abord les fiches normes.</div>';}
+  if(prog.fiches.length<3&&prog.cas.length>0){h2+='<div class="exp" style="margin-top:14px">Vous avez regardé des cas avant d\'avoir lu trois fiches. L\'ordre compte : les mots d\'abord, les situations ensuite.</div>';}
+  document.getElementById('coachbox').innerHTML=h2;
+}
+drawCoach();drawXp();drawDefi();
+
+// rappels
+var rs=JSON.parse(localStorage.getItem('qhse_reminder')||'{"time":"18:30","on":false}');
+document.getElementById('rtime').value=rs.time;
+document.getElementById('rstate').textContent=rs.on?'Rappel actif à '+rs.time+'.':'Rappel désactivé.';
+document.getElementById('rnotif').onclick=function(){
+  var t=document.getElementById('rtime').value||'18:30';
+  rs={time:t,on:true};localStorage.setItem('qhse_reminder',JSON.stringify(rs));
+  if('Notification' in window){Notification.requestPermission().then(function(p){
+    document.getElementById('rstate').textContent=p==='granted'?'Rappel actif à '+t+'.':'Autorisation refusée par le navigateur.';
+  });}else{document.getElementById('rstate').textContent='Rappel actif à '+t+' (pas de notification système sur cet appareil).';}
+  armReminder();
+};
+function armReminder(){
+  var r=JSON.parse(localStorage.getItem('qhse_reminder')||'null');if(!r||!r.on){return;}
+  var now=new Date(),t=r.time.split(':'),target=new Date();target.setHours(parseInt(t[0],10),parseInt(t[1],10),0,0);
+  if(target<=now){target=new Date(target.getTime()+86400000);}
+  setTimeout(function(){
+    if('Notification' in window&&Notification.permission==='granted'){new Notification('QHSE Training',{body:'Vingt minutes : une fiche, un quiz. C\'est tout ce qu\'on demande aujourd\'hui.'});}
+    armReminder();
+  },target-now);
+}
+armReminder();
+</script>
+</body>
+</html>
