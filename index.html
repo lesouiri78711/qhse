@@ -107,11 +107,11 @@ a{color:var(--teal)}
 <div class="card tint" id="auj"></div>
 <div id="semaines"></div>
 <div class="card">
-<h3 style="margin-top:0">Trois points à surveiller</h3>
+<h3 style="margin-top:0">Trois points à savoir</h3>
 <ul class="muted">
-<li>Le portail indique un départ à 8h le 16, le 18, le 22 et le 23 : votre arrivée à 9h est à confirmer avec le formateur.</li>
-<li>Le 24 décembre se tient en classe virtuelle sur lms-ifocop.fr : testez la connexion le 23 au soir.</li>
-<li>Le lundi 21 et le vendredi 25 sont libres.</li>
+<li>Toutes les journées suivent les mêmes horaires : 9h–12h le matin, 13h–17h l'après-midi, à Montigny-le-Bretonneux.</li>
+<li>Le 24 décembre (RSE) et le 5 février (analyse de risques) se tiennent aussi en classe virtuelle sur lms-ifocop.fr.</li>
+<li>Le programme s'arrête au 5 février ; les semaines suivantes s'ajouteront au fil de l'eau.</li>
 </ul>
 </div>
 </section>
@@ -129,7 +129,7 @@ a{color:var(--teal)}
 <tr><td>avr. → août</td><td>Stage de quatre mois : missions, dossier professionnel, appréciation du tuteur.</td></tr>
 <tr><td>sept.</td><td>Soutenance devant le jury et certification.</td></tr>
 </table>
-<p class="tag" style="margin-top:8px">Le portail IFOCOP annonce parfois 8h ; vos journées sont ramenées à 9h–17h dans l'onglet Planning.</p>
+<p class="tag" style="margin-top:8px">Horaires du portail IFOCOP : 9h–17h, du lundi au vendredi. Le détail est dans l'onglet Planning.</p>
 </div>
 <div class="card">
 <h3 style="margin-top:0">Le rituel hebdomadaire</h3>
@@ -281,18 +281,54 @@ for(var i=0;i<tabs.length;i++){tabs[i].onclick=function(){
   window.scrollTo(0,0);
 };}
 
-// planning réel (portail IFOCOP, semaines 51 et 52)
+// planning réel, portail IFOCOP (semaines 51, 52, 1 à 6)
+var WEEKS=[
+{id:51,label:'Semaine 51 · 14 → 18 décembre 2026',libre:'Lundi 14 libre : pas de cours.'},
+{id:52,label:'Semaine 52 · 21 → 25 décembre 2026',libre:'Lundi 21 et vendredi 25 libres.'},
+{id:1,label:'Semaine 1 · 28 décembre → 1er janvier',libre:'Pas de cours : coupure IFOCOP du 24 décembre au 1er janvier.'},
+{id:2,label:'Semaine 2 · 4 → 8 janvier 2027',libre:''},
+{id:3,label:'Semaine 3 · 11 → 15 janvier 2027',libre:''},
+{id:4,label:'Semaine 4 · 18 → 22 janvier 2027',libre:''},
+{id:5,label:'Semaine 5 · 25 → 29 janvier 2027',libre:''},
+{id:6,label:'Semaine 6 · 1er → 5 février 2027',libre:''}
+];
 var PLAN=[
-{d:'2026-12-15',jour:'Mardi 15 décembre',sem:51,code:'Rentrée',titre:'Journée d\'intégration',detail:'Présentation de chacun en une minute, contrat, prise en main du LMS.',qui:'Dominique BOSSET',mode:'Présentiel',soir:'Parcourir le lexique, cinq mots au hasard, et noter votre objectif en une phrase.'},
-{d:'2026-12-16',jour:'Mercredi 16 décembre',sem:51,code:'FCT QUAL · J1',titre:'Positionner la fonction qualité',detail:'Les enjeux, les organisations structurées, la place du responsable QHSE dans l\'entreprise.',qui:'Mohamed EL MAHDI et Mounir SIBY',mode:'Présentiel',soir:'Lire la fiche ISO 9001, puis le quiz de cinq questions sur la qualité.'},
-{d:'2026-12-17',jour:'Jeudi 17 décembre',sem:51,code:'EME · J1',titre:'Réaliser la recherche documentaire',detail:'Où trouver les textes, comment vérifier une source, comment tenir une veille.',qui:'Shaun NAT-HADJAD',mode:'Présentiel',soir:'Fiche ISO 14001, et les mots « veille réglementaire » et « référentiel » dans le lexique.'},
-{d:'2026-12-18',jour:'Vendredi 18 décembre',sem:51,code:'DAO · APA1',titre:'Diagnostiquer et bâtir un plan d\'actions',detail:'Partir d\'un écart constaté, remonter à la cause, choisir les actions et les rendre mesurables.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 1, la sortie de secours obstruée, avec les trois questions et les 5 pourquoi.'},
-{d:'2026-12-22',jour:'Mardi 22 décembre',sem:52,code:'FCT QUAL · J2',titre:'La fonction qualité, jour 2',detail:'Suite du module : processus, documentation et animation de la qualité au quotidien.',qui:'Mounir SIBY',mode:'Présentiel',soir:'Relire la fiche ISO 9001 de la semaine passée, puis le quiz de dix questions.'},
-{d:'2026-12-23',jour:'Mercredi 23 décembre',sem:52,code:'DAO · APA2',titre:'Le plan d\'actions, jour 2',detail:'Piloter les actions, suivre les indicateurs et prouver l\'efficacité.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 3, le cariste et le piéton, puis préparer la classe virtuelle du lendemain.'},
-{d:'2026-12-24',jour:'Jeudi 24 décembre',sem:52,code:'RSE',titre:'Sensibilisation à la responsabilité sociétale',detail:'Les sept questions centrales, les parties prenantes, ce que la RSE change dans un système QHSE.',qui:'Rémi ACOUDA',mode:'Classe virtuelle · LMS',soir:'Fiche ISO 26000, un cas au choix, et les notes de la semaine rangées.'}
+{d:'2026-12-15',jour:'Mardi 15 décembre',sem:51,code:'RENTRÉE',titre:'Journée d\'intégration',detail:'Présentation de chacun en une minute, contrat, prise en main du LMS.',qui:'Gwenaëlle BOISSET',mode:'Présentiel',soir:'Parcourir le lexique, cinq mots au hasard, et écrire votre objectif en une phrase.'},
+{d:'2026-12-16',jour:'Mercredi 16 décembre',sem:51,code:'167-FCT QUAL J1-P',titre:'La fonction qualité, jour 1',detail:'Positionner la fonction qualité, ses enjeux, et identifier les organisations structurées de l\'entreprise.',qui:'Moctar SIBY',mode:'Présentiel',soir:'Lire la fiche ISO 9001, puis le quiz de cinq questions.'},
+{d:'2026-12-17',jour:'Jeudi 17 décembre',sem:51,code:'EME 1J',titre:'Recherche d\'entreprise',detail:'Réussir sa recherche d\'entreprise : cibles, argumentaire, suivi des contacts.',qui:'Siham NAIT-HADDAD',mode:'Présentiel',soir:'Relire le lexique et noter trois entreprises à contacter pour le stage.'},
+{d:'2026-12-18',jour:'Vendredi 18 décembre',sem:51,code:'167-DIAG &PA-P',titre:'Diagnostic et plan d\'actions',detail:'Diagnostiquer, préciser et mettre en place un plan d\'actions.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 1, la sortie de secours obstruée, avec les 5 pourquoi.'},
+{d:'2026-12-22',jour:'Mardi 22 décembre',sem:52,code:'167-FCT QUAL J2-P',titre:'La fonction qualité, jour 2',detail:'Positionner la fonction qualité, ses enjeux et les organisations structurées, suite.',qui:'Moctar SIBY',mode:'Présentiel',soir:'Relire la fiche ISO 9001 de la semaine passée, puis le quiz de dix questions.'},
+{d:'2026-12-23',jour:'Mercredi 23 décembre',sem:52,code:'167-DIAG &PA-P',titre:'Diagnostic et plan d\'actions',detail:'Diagnostiquer, préciser et mettre en place un plan d\'actions, suite.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 3, le cariste et le piéton, et préparer la classe virtuelle du lendemain.'},
+{d:'2026-12-24',jour:'Jeudi 24 décembre',sem:52,code:'RSE',titre:'Sensibilisation à la RSE',detail:'Les sept questions centrales, les parties prenantes, ce que la RSE change dans un système QHSE.',qui:'Rima AOUDIA',mode:'Présentiel · classe virtuelle LMS',soir:'Fiche ISO 26000 et les notes de la semaine rangées.'},
+{d:'2027-01-04',jour:'Lundi 4 janvier',sem:2,code:'167-ISO9001 J1-P',titre:'ISO 9001, jour 1',detail:'Identifier la norme ISO 9001 et l\'intégrer dans le cadre d\'une démarche qualité.',qui:'Moctar SIBY',mode:'Présentiel',soir:'Fiche ISO 9001, puis le quiz de cinq questions.'},
+{d:'2027-01-05',jour:'Mardi 5 janvier',sem:2,code:'028-DOC QUALI-P',titre:'Documentation qualité',detail:'Rédiger et mettre à jour la documentation du système qualité.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 4, la pièce marquée en bout de ligne, et la fiche ISO 9001.'},
+{d:'2027-01-06',jour:'Mercredi 6 janvier',sem:2,code:'ATRE J1',titre:'Suivi de recherche d\'entreprise',detail:'Suivi individualisé de recherche d\'entreprise.',qui:'Gwenaëlle BOISSET',mode:'Présentiel',soir:'Mettre à jour vos cibles de stage et préparer vos questions.'},
+{d:'2027-01-07',jour:'Jeudi 7 janvier',sem:2,code:'167-DIAG &PA-P',titre:'Diagnostic et plan d\'actions',detail:'Diagnostiquer, préciser et mettre en place un plan d\'actions.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 1 et 3, puis les 5 pourquoi.'},
+{d:'2027-01-08',jour:'Vendredi 8 janvier',sem:2,code:'028-DOC QUALI-P',titre:'Documentation qualité',detail:'Rédiger et mettre à jour la documentation du système qualité, suite.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Fiche ISO 9001 et un quiz de dix questions.'},
+{d:'2027-01-11',jour:'Lundi 11 janvier',sem:3,code:'167-FCT QUAL J3-P',titre:'La fonction qualité, jour 3',detail:'Positionner la fonction qualité, ses enjeux et les organisations structurées, suite.',qui:'Moctar SIBY',mode:'Présentiel',soir:'Relire vos notes de qualité et le lexique.'},
+{d:'2027-01-12',jour:'Mardi 12 janvier',sem:3,code:'EME 1J',titre:'Recherche d\'entreprise',detail:'Réussir sa recherche d\'entreprise, jour 1.',qui:'Siham NAIT-HADDAD',mode:'Présentiel',soir:'Relancer deux entreprises de votre liste de stage.'},
+{d:'2027-01-13',jour:'Mercredi 13 janvier',sem:3,code:'167-DIAG &PA-TP',titre:'Diagnostic et plan d\'actions, travaux pratiques',detail:'Diagnostiquer, préciser et mettre en place un plan d\'actions, sur cas réels.',qui:'Gwenaëlle BOISSET',mode:'Présentiel TP',soir:'Un cas au choix, en trois questions, avec les indicateurs.'},
+{d:'2027-01-14',jour:'Jeudi 14 janvier',sem:3,code:'167-ISO9001 J2-P',titre:'ISO 9001, jour 2',detail:'Identifier la norme ISO 9001 et l\'intégrer dans le cadre d\'une démarche qualité.',qui:'Moctar SIBY',mode:'Présentiel',soir:'Fiche ISO 9001, section « ce qu\'on peut vous demander ».'},
+{d:'2027-01-15',jour:'Vendredi 15 janvier',sem:3,code:'028-ISO 14001-P',titre:'ISO 14001',detail:'Appréhender les normes environnementales ISO 14001.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Fiche ISO 14001 et cas 2, le fût sans bac de rétention.'},
+{d:'2027-01-18',jour:'Lundi 18 janvier',sem:4,code:'167-ISO9001 4J-P',titre:'ISO 9001, jour 4',detail:'Identifier la norme ISO 9001 et l\'intégrer dans le cadre d\'une démarche qualité.',qui:'Moctar SIBY',mode:'Présentiel',soir:'Réciter les principes de la qualité sans vos notes.'},
+{d:'2027-01-19',jour:'Mardi 19 janvier',sem:4,code:'167-RSE-P',titre:'Responsabilité sociétale',detail:'Accompagner l\'entreprise dans son engagement de responsabilité sociétale, dont ISO 26000.',qui:'Elisabeth SIMON-ROUSSEL',mode:'Présentiel',soir:'Fiche ISO 26000 et une action RSE à proposer sans budget.'},
+{d:'2027-01-20',jour:'Mercredi 20 janvier',sem:4,code:'028-ISO 14001-P',titre:'ISO 14001',detail:'Appréhender les normes environnementales ISO 14001, suite.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Aspects et impacts : trois exemples de site industriel.'},
+{d:'2027-01-21',jour:'Jeudi 21 janvier',sem:4,code:'EME 4J',titre:'Recherche d\'entreprise, jour 3',detail:'Réussir sa recherche d\'entreprise, suivi et argumentaire.',qui:'Siham NAIT-HADDAD',mode:'Présentiel',soir:'Préparer votre pitch de stage en cinq phrases.'},
+{d:'2027-01-22',jour:'Vendredi 22 janvier',sem:4,code:'167-ISO9001 4J-P',titre:'ISO 9001, jour 4',detail:'Identifier la norme ISO 9001 et l\'intégrer dans le cadre d\'une démarche qualité, suite.',qui:'Moctar SIBY',mode:'Présentiel',soir:'Quiz de dix questions et une fiche réécrite avec vos mots.'},
+{d:'2027-01-25',jour:'Lundi 25 janvier',sem:5,code:'167-ISO9001 4J-P',titre:'ISO 9001, jour 4',detail:'Identifier la norme ISO 9001 et l\'intégrer dans le cadre d\'une démarche qualité, suite.',qui:'Moctar SIBY',mode:'Présentiel',soir:'Relire la fiche ISO 9001 avant les travaux pratiques.'},
+{d:'2027-01-26',jour:'Mardi 26 janvier',sem:5,code:'028-ISO 9001-TP',titre:'ISO 9001, travaux pratiques',detail:'Identifier la norme ISO 9001 et l\'intégrer dans le cadre d\'une démarche qualité.',qui:'Gwenaëlle BOISSET',mode:'Présentiel TP',soir:'Un cas au choix et le lexique de la qualité.'},
+{d:'2027-01-27',jour:'Mercredi 27 janvier',sem:5,code:'028-ISO 9001-TP',titre:'ISO 9001, travaux pratiques',detail:'Identifier la norme ISO 9001 et l\'intégrer dans le cadre d\'une démarche qualité, suite.',qui:'Gwenaëlle BOISSET',mode:'Présentiel TP',soir:'Terminer votre fiche de synthèse ISO 9001.'},
+{d:'2027-01-28',jour:'Jeudi 28 janvier',sem:5,code:'167-RSE-P',titre:'Responsabilité sociétale',detail:'Accompagner l\'entreprise dans son engagement de responsabilité sociétale, dont ISO 26000, suite.',qui:'Elisabeth SIMON-ROUSSEL',mode:'Présentiel',soir:'Fiche ISO 26000 et les parties prenantes de votre stage.'},
+{d:'2027-01-29',jour:'Vendredi 29 janvier',sem:5,code:'028-MNGMT INTÉGRÉ-P',titre:'Système de management intégré',detail:'Participer à la mise en œuvre et au suivi d\'un système de management intégré.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Fiches ISO 14001 et ISO 45001, puis le quiz de dix questions.'},
+{d:'2027-02-01',jour:'Lundi 1er février',sem:6,code:'167-AUDIT',titre:'Audit qualité',detail:'Préparer et réaliser un audit qualité, sur Excel.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Cas 5, l\'audit interne qui dérange.'},
+{d:'2027-02-02',jour:'Mardi 2 février',sem:6,code:'167-AUDIT',titre:'Audit qualité',detail:'Préparer et réaliser un audit qualité, sur Excel, suite.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Rédiger une fiche d\'écart type : constat, exigence, preuve, cotation.'},
+{d:'2027-02-03',jour:'Mercredi 3 février',sem:6,code:'167-DIAG &PA-P',titre:'Diagnostic et plan d\'actions',detail:'Diagnostiquer, préciser et mettre en place un plan d\'actions.',qui:'Fabrice HAIE',mode:'Présentiel',soir:'Un cas au choix et les indicateurs associés.'},
+{d:'2027-02-04',jour:'Jeudi 4 février',sem:6,code:'EME 4J',titre:'Recherche d\'entreprise, jour 3',detail:'Réussir sa recherche d\'entreprise, suivi et argumentaire.',qui:'Siham NAIT-HADDAD',mode:'Présentiel',soir:'Relancer une entreprise et noter la réponse du jour.'},
+{d:'2027-02-05',jour:'Vendredi 5 février',sem:6,code:'167-AT MRP-P',titre:'Analyse de risques et résolution de problèmes',detail:'Appliquer une méthode d\'analyse de risques et de résolution de problèmes, sur Excel.',qui:'Carl BLONDEAU',mode:'Présentiel · classe virtuelle LMS',soir:'Cas 4 et la méthode des 5 pourquoi.'}
 ];
 function isoToday(){var n=new Date(),m=n.getMonth()+1,d=n.getDate();return n.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d;}
 function planFind(dt){for(var i=0;i<PLAN.length;i++){if(PLAN[i].d===dt){return PLAN[i];}}return null;}
+function esc(s){return s;}
 function drawAuj(){
   var el=document.getElementById('auj');if(!el){return;}
   var p=planFind(isoToday()),h='';
@@ -309,18 +345,20 @@ function drawAuj(){
       h+='<p style="margin-bottom:6px">'+nxt.titre+'. '+nxt.detail+'</p>';
       h+='<div class="tag">9h–12h et 13h–17h · '+nxt.qui+' · '+nxt.mode+'</div>';
     }else{
-      h='<div class="pill">Planning</div><p style="margin:8px 0 0">Pas de cours aujourd\'hui sur les semaines 51 et 52.</p>';
+      h='<div class="pill">Planning</div><p style="margin:8px 0 0">Programme arrêté au 5 février ; la suite s\'ajoute au fil des semaines.</p>';
     }
   }
   el.innerHTML=h;
 }
 function drawSemaines(){
   var el=document.getElementById('semaines');if(!el){return;}
-  var out='',weeks=[[51,'Semaine 51 · 14 → 18 décembre','Lundi 14 libre : pas de cours.'],[52,'Semaine 52 · 21 → 25 décembre','Lundi 21 et vendredi 25 libres.']];
-  for(var w=0;w<weeks.length;w++){
-    out+='<div class="card"><h3 style="margin-top:0">'+weeks[w][1]+'</h3>';
+  var out='';
+  for(var w=0;w<WEEKS.length;w++){
+    var sem=WEEKS[w],has=false;
+    out+='<div class="card"><h3 style="margin-top:0">'+sem.label+'</h3>';
     for(var i=0;i<PLAN.length;i++){
-      var p=PLAN[i];if(p.sem!==weeks[w][0]){continue;}
+      var p=PLAN[i];if(p.sem!==sem.id){continue;}
+      has=true;
       var today=p.d===isoToday();
       out+='<div class="day'+(today?' today':'')+'">';
       out+='<div class="when">'+p.jour+(today?' · aujourd\'hui':'')+'</div>';
@@ -330,7 +368,9 @@ function drawSemaines(){
       out+='<div class="exp" style="margin:8px 0 0"><b>Ce soir :</b> '+p.soir+'</div>';
       out+='</div>';
     }
-    out+='<p class="tag" style="margin-bottom:0">'+weeks[w][2]+'</p></div>';
+    if(!has){out+='<p class="muted" style="margin-bottom:0">'+sem.libre+'</p>';}
+    else if(sem.libre){out+='<p class="tag" style="margin-bottom:0">'+sem.libre+'</p>';}
+    out+='</div>';
   }
   el.innerHTML=out;
 }
