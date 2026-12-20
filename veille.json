@@ -1,0 +1,246 @@
+{
+  "updatedAt": "2026-12-20T00:31:58.077Z",
+  "generator": "Veille QHSE · socle public gratuit",
+  "report": [
+    {
+      "id": "inrs",
+      "name": "INRS",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "id": "osha",
+      "name": "EU-OSHA",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "id": "travail",
+      "name": "Ministère du Travail",
+      "status": "ok",
+      "count": 2
+    }
+  ],
+  "items": [
+    {
+      "id": "inrs-8vojwy",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Présentation du bulletin d’actualité juridique de novembre 2026",
+      "url": "https://www.inrs.fr/actualites/bulletin-juridique-novembre-INRS-2026.html",
+      "date": "2026-12-18",
+      "summary": "Chaque mois, l’INRS propose dans un bulletin téléchargeable une sélection de textes officiels intéressant la prévention des risques professionnels parus récemment en France et en Europe. Le bulletin numéro 11 de novembre 2026 est disponible.",
+      "theme": "Réglementation"
+    },
+    {
+      "id": "inrs-h5j0cu",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Webinaire \"Chutes de plain-pied\" : la vidéo est disponible.",
+      "url": "https://www.inrs.fr/footer/actes-evenements/webinaire-chutes-plain-pied-15-12-2026.html",
+      "date": "2026-12-18",
+      "summary": "Le 15 décembre 2026, l'INRS a organisé un webinaire consacré à la prévention des chutes de plain-pied au travail. Ce webinaire a permis de présenter une démarche structurée pour prévenir les risques, à partir de données, d’analyses d’accidents et de situations concrètes. La vidéo est disponible.",
+      "theme": "Ressources & recherche"
+    },
+    {
+      "id": "inrs-j4wpl1",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Enseignement supérieur : un partenariat renouvelé avec le réseau des IAE",
+      "url": "https://www.inrs.fr/actualites/enseignement-superieur-partenariat-INRS.html",
+      "date": "2026-12-17",
+      "summary": "Le 9 décembre 2026, l’Institut national de recherche et de sécurité pour la prévention des accidents du travail et des maladies professionnelles (INRS), la Caisse nationale d’assurance maladie (Cnam) et l’Association nationale des instituts d’administration des entreprises (IAE France) ont signé une nouvelle convention de…",
+      "theme": "Actualités INRS"
+    },
+    {
+      "id": "inrs-1f2o4du",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Le big data au service de la santé et sécurité au travail à l’horizon 2040",
+      "url": "https://www.inrs.fr/actualites/big-data-prospective-inrs.html",
+      "date": "2026-12-16",
+      "summary": "Le 10 décembre 2026, l’INRS a organisé une matinée prospective consacrée au big data dans le domaine de la santé et sécurité au travail à l’horizon 2040. Cet événement a été l’occasion de présenter les résultats de l’exercice de prospective conduit par l’INRS et de les mettre en débat avec les acteurs concernés : partenaires…",
+      "theme": "Ressources & recherche"
+    },
+    {
+      "id": "inrs-pnsrrp",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Éco-anxiété et santé-sécurité au travail",
+      "url": "https://www.inrs.fr/actualites/eco-anxiete.html",
+      "date": "2026-12-15",
+      "summary": "Les inquiétudes liées aux dégradations de l’environnement concernent aujourd’hui de nombreux salariés. Comment prendre en compte l’éco-anxiété en matière de prévention ? Une nouvelle publication de l’INRS propose des clés pour comprendre et agir. Les explications de Clément Colin et Vincent Grosjean, responsables d’études à…",
+      "theme": "Santé & RPS"
+    },
+    {
+      "id": "osha-1y3hf4h",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "L’EU-OSHA déconseille l’utilisation de certaines données de l’enquête «OSH Pulse»",
+      "url": "https://osha.europa.eu/fr/highlights/eu-osha-advises-against-use-some-osh-pulse-survey-data",
+      "date": "2026-12-15",
+      "summary": "L’EU-OSHA a récemment été alertée d’anomalies dans les ensembles de données de ses enquêtes «Le pouls de la SST» réalisées par le contractant Ipsos dans le cadre du contrat-cadre Eurobaromètre Flash. Les préoccupations portent sur les pratiques de collecte et de traitement des données lors de l’exécution du contrat d’entretiens…",
+      "theme": "Données & enquêtes"
+    },
+    {
+      "id": "inrs-1cb8og2",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Numéro 188 de la revue Références en santé au travail",
+      "url": "https://www.inrs.fr/publications/rst.html",
+      "date": "2026-12-15",
+      "summary": "Le numéro 188 de la revue trimestrielle de l'INRS destinée aux acteurs des services de prévention et de santé au travail vient de paraître. Au sommaire, notamment, un Grand angle sur le recours au questionnaire dans la démarche de prévention des risques psychosociaux ou encore un article sur l'endométriose en santé au travail…",
+      "theme": "Ressources & recherche"
+    },
+    {
+      "id": "inrs-se4egq",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Centre de méthanisation-compostage : valoriser les biodéchets en limitant les risques",
+      "url": "https://www.inrs.fr/actualites/centre-methanisation-compostage.html",
+      "date": "2026-12-11",
+      "summary": "Les salariés des centres de valorisation des biodéchets par méthanisation ou compostage sont exposés à de nombreux risques, notamment chimiques et biologiques. L’INRS propose des outils pour aider les entreprises à prévenir les risques, et notamment une nouvelle brochure qui présente des mesures de prévention, dont certaines…",
+      "theme": "Environnement"
+    },
+    {
+      "id": "inrs-1rap1kz",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "[RECHERCHE] Rapport 2025-2026 de l’INRS",
+      "url": "https://www.inrs.fr/actualites/rapport-etudes-recherche-2025-2026.html",
+      "date": "2026-12-10",
+      "summary": "Casques à conduction osseuse, batteries lithium-ion, PFAS, risques psychosociaux… Dans son nouveau rapport « Études et recherche », l’INRS présente les 109 études conduites sur la période 2025-2026. Ces travaux de recherche de l’INRS contribuent à enrichir les connaissances scientifiques et techniques et à les traduire en…",
+      "theme": "Ressources & recherche"
+    },
+    {
+      "id": "travail-wjo7ao",
+      "sourceId": "travail",
+      "source": "Ministère du Travail",
+      "title": "La prévention des risques liés à l'amiante",
+      "url": "https://travail-emploi.gouv.fr/la-prevention-des-risques-lies-lamiante",
+      "date": "2026-12-10",
+      "summary": "L’amiante constitue un sujet de santé publique réglementé de manière strict en France. Interdit en 1997, l’amiante est hautement toxique...",
+      "theme": "Droit du travail"
+    },
+    {
+      "id": "inrs-olmi37",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Travail et Sécurité : numéro de décembre 2026",
+      "url": "https://www.inrs.fr/actualites/TS-887-decembre-2026.html",
+      "date": "2026-12-10",
+      "summary": "Le numéro 887 du magazine Travail & Sécurité est paru. Le dossier du mois est consacré au traitement des déchets d’équipements électriques et électroniques (D3E). Au sommaire, découvrez un entretien avec Thiébault Clément sur la prévention dans le BTP, une journée avec un toxicologue de SPSTI, un reportage « En images » sur une…",
+      "theme": "Ressources & recherche"
+    },
+    {
+      "id": "inrs-38xsth",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Espaces de bureaux : intégrer la prévention dès la conception",
+      "url": "https://www.inrs.fr/actualites/nouvelle-brochure-ed6560-espaces-bureaux.html",
+      "date": "2026-12-09",
+      "summary": "Intégrer la prévention des risques professionnels dès la conception ou le réaménagement d’espaces de bureaux permet de limiter les risques d’accidents du travail et de maladies professionnelles. L’INRS propose dans une nouvelle publication une démarche de prévention des risques professionnels en quatre points pour guider les…",
+      "theme": "Risques & prévention"
+    },
+    {
+      "id": "travail-1jbckg8",
+      "sourceId": "travail",
+      "source": "Ministère du Travail",
+      "title": "Les risques industriels",
+      "url": "https://travail-emploi.gouv.fr/les-risques-industriels",
+      "date": "2026-12-01",
+      "summary": "Cette nouvelle édition de la Lettre du Comité d’histoire des administrations chargées du travail, de l’emploi et de la formation professionnelle (CHATEFP) aborde les risques industriels.",
+      "theme": "Droit du travail"
+    },
+    {
+      "id": "osha-vb1ot2",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Une meilleure protection des travailleurs du secteur de l’audiovisuel grâce à l’OiRA",
+      "url": "https://osha.europa.eu/fr/highlights/better-protection-audiovisual-workers-oira",
+      "date": "2026-11-30",
+      "summary": "Les horaires de travail exigeants, les tâches physiquement pénibles et l’exposition au harcèlement peuvent gravement compromettre la sécurité et la santé des travailleurs du secteur audiovisuel. Afin d’aider les employeurs à s’attaquer à ces facteurs de risque et à d’autres sur le lieu de travail, les partenaires sociaux…",
+      "theme": "Santé mentale & RPS"
+    },
+    {
+      "id": "osha-rarm9g",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Aides-soignants en milieux hospitaliers et cliniques: aperçu des enjeux en matière de sécurité et de santé au travail",
+      "url": "https://osha.europa.eu/fr/publications/hospital-and-clinical-healthcare-assistants-overview-occupational-safety-and-health",
+      "date": "2026-11-23",
+      "summary": "Ce rapport constitue la première étude à grande échelle des risques en matière de sécurité et de santé au travail auxquels sont exposés les aides-soignants travaillant dans les hôpitaux et établissements cliniques. Il examine également les effets de ces risques sur leur santé physique et mentale. Le rapport souligne la…",
+      "theme": "Santé mentale & RPS"
+    },
+    {
+      "id": "osha-19s2feo",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Auxiliaires de santé en Écosse: des fonctions plus sûres grâce à la formation et au développement des compétences",
+      "url": "https://osha.europa.eu/fr/publications/healthcare-support-workers-scotland-safer-roles-through-development-and-education",
+      "date": "2026-11-23",
+      "summary": "Cette étude de cas examine le cadre national écossais de formation et de développement des compétences destiné aux auxiliaires de santé. Ce cadre vise à mieux définir les fonctions, à établir des niveaux de compétences structurés et à garantir des pratiques de délégation des tâches plus sûres. En associant ressources…",
+      "theme": "Actualités européennes"
+    },
+    {
+      "id": "osha-1w34lz4",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Bonnes fêtes de fin d’année! Merci pour votre soutien en 2026",
+      "url": "https://osha.europa.eu/fr/highlights/seasons-greetings-thank-you-your-support-2026",
+      "date": "2026-11-23",
+      "summary": "Alors que l’année 2026 touche à sa fin, célébrons ensemble une nouvelle année de collaboration en faveur de lieux de travail plus sûrs et plus sains. Qu’il s’agisse de nouvelles recherches, de ressources pratiques, de campagnes ou d’initiatives visant les lieux de travail à travers l’Europe, la collaboration a été au cœur des…",
+      "theme": "Actualités européennes"
+    },
+    {
+      "id": "osha-1j39f6n",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Care4care: une intervention mise en œuvre via une plateforme pour promouvoir la sécurité psychosociale et la santé mentale",
+      "url": "https://osha.europa.eu/fr/publications/care4care-platform-based-intervention-promoting-psychosocial-safety-and-mental-health",
+      "date": "2026-11-23",
+      "summary": "Cette étude de cas présente une intervention mise en œuvre via une plateforme et destinée à prévenir les risques psychosociaux dans les établissements de soins. Elle s’appuie sur une approche hybride associant formation numérique, évaluation en milieu de travail et ateliers organisés en équipe. Les résultats indiquent des…",
+      "theme": "Santé mentale & RPS"
+    },
+    {
+      "id": "osha-hln556",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Lutter contre la violence à l’égard des professionnels de santé: enseignements tirés du Portugal",
+      "url": "https://osha.europa.eu/fr/publications/addressing-violence-against-healthcare-workers-lessons-portugal",
+      "date": "2026-11-23",
+      "summary": "Cette étude de cas examine la violence au travail dans les établissements de soins, qui constitue un risque persistant en matière de sécurité et de santé au travail. Elle analyse la réponse apportée par le Portugal, qui associe stratégies de prévention, systèmes de signalement, structures de coordination et accompagnement des…",
+      "theme": "Santé mentale & RPS"
+    },
+    {
+      "id": "osha-1rhuxo6",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Manutention et déplacement des patients en toute sécurité: enseignements tirés des exemples danois, suédois et espagnol",
+      "url": "https://osha.europa.eu/fr/publications/safe-patient-handling-and-movement-practice-lessons-denmark-sweden-and-spain",
+      "date": "2026-11-23",
+      "summary": "Cette étude de cas examine différentes approches visant à assurer la manutention et le déplacement des patients en toute sécurité, afin de prévenir les troubles musculo-squelettiques chez les professionnels de santé. S’appuyant sur les pratiques mises en œuvre au Danemark, en Suède et en Espagne, elle analyse le rôle de la…",
+      "theme": "Outils & prévention"
+    },
+    {
+      "id": "osha-mtfdfq",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Modèle de soins renforcés: soutenir les soins aux patients et le bien-être des aides-soignants dans les hôpitaux pour soins aigus",
+      "url": "https://osha.europa.eu/fr/publications/enhanced-care-model-supporting-patient-care-and-healthcare-assistants-wellbeing-acute-hospitals",
+      "date": "2026-11-23",
+      "summary": "Le modèle de soins renforcés est une approche structurée et fondée sur des données probantes, mise en œuvre dans les hôpitaux pour soins aigus afin d’assurer une prise en charge individuelle plus sûre et plus cohérente des patients présentant des besoins complexes. Il renforce la formation et l’accompagnement des…",
+      "theme": "Santé mentale & RPS"
+    },
+    {
+      "id": "osha-15ncil1",
+      "sourceId": "osha",
+      "source": "EU-OSHA",
+      "title": "Résumé - Aides-soignants en milieux hospitaliers et cliniques: aperçu des enjeux en matière de sécurité et de santé au travail",
+      "url": "https://osha.europa.eu/fr/publications/summary-hospital-and-clinical-healthcare-assistants-overview-occupational-safety-and-health",
+      "date": "2026-11-23",
+      "summary": "Ce rapport constitue la première étude à grande échelle des risques en matière de sécurité et de santé au travail auxquels sont exposés les aides-soignants travaillant dans les hôpitaux et établissements cliniques. Il examine également les effets de ces risques sur leur santé physique et mentale. Le rapport souligne la…",
+      "theme": "Santé mentale & RPS"
+    }
+  ]
+}
