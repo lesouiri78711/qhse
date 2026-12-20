@@ -1,0 +1,28 @@
+name: Mise à jour de la veille QHSE
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-veille:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Collecter les sources officielles
+        run: node tools/update-veille.mjs
+      - name: Publier les nouveaux sujets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veille.json
+          git diff --cached --quiet || (git commit -m "Mise à jour automatique de la veille QHSE" && git push)
