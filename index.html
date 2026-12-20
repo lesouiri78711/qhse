@@ -72,6 +72,47 @@ a{color:var(--teal)}
 .mods{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
 .mods button{border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:12.5px;padding:6px 11px;border-radius:99px;cursor:pointer}
 .mods button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* Veille QHSE */
+nav.tabs{overflow-x:auto;justify-content:flex-start;gap:2px;padding-left:8px;padding-right:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto}
+@media(min-width:760px){nav.tabs{justify-content:center}}
+.vstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.vstat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 10px;text-align:center}
+.vstat b{display:block;font-size:22px;line-height:1.1;color:var(--teal)}
+.vstat span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.vchips{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 1px;margin-top:10px;scrollbar-width:none}
+.vchips::-webkit-scrollbar{display:none}
+.vchip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:12.5px;padding:6px 11px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.vchip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.vstatus{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:2px 2px 10px}
+.vrefresh{border:1px solid #bcd4d0;background:transparent;color:var(--teal);border-radius:99px;padding:5px 11px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.vitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px 12px;margin:0 0 11px;transition:opacity .2s}
+.vitem.read{opacity:.62}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.vsrc{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-radius:99px;padding:3px 8px}
+.vsrc.s-inrs{background:#e6efed;color:#0f6b63}
+.vsrc.s-osha{background:#e8eef7;color:#2c5c94}
+.vsrc.s-travail{background:#f4ead5;color:#8a6420}
+.vdate{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.vitem h3{margin:0 0 5px;font-size:15.5px;line-height:1.35}
+.vitem h3 a{color:var(--ink);text-decoration:none}
+.vitem h3 a:hover{color:var(--teal);text-decoration:underline}
+.vsum{margin:0 0 10px;font-size:13.5px;color:#394b54;line-height:1.5}
+.vmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #eee8dc;padding-top:9px}
+.vtheme{font-size:11.5px;color:var(--muted)}
+.vacts{display:flex;gap:6px;flex-wrap:wrap}
+.vbtn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:99px;padding:4px 9px;font-family:inherit;font-size:11.5px;cursor:pointer}
+.vbtn.on{color:var(--gold);border-color:#e3cfa8;background:#fbf5e9}
+.vbtn.lu.on{color:var(--teal);border-color:#bcd4d0;background:#eef5f2}
+.vdir{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vdir a{display:block;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid #dfd3bd;text-decoration:none;color:var(--ink)}
+.vdir a b{display:block;font-size:13.5px;color:var(--teal);margin-bottom:2px}
+.vdir a span{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.vmicro{font-size:11.5px;color:var(--muted);line-height:1.45;margin:0 2px 4px}
+.vempty{text-align:center;padding:26px 14px}
+@media(max-width:420px){.vdir{grid-template-columns:1fr}.vstat b{font-size:20px}}
 </style>
 </head>
 <body>
@@ -253,6 +294,37 @@ a{color:var(--teal)}
 <div class="card tint"><h3 style="margin-top:0">La règle qui vaut plus que tout</h3><p style="margin-bottom:0">Une réponse QHSE se construit toujours de la même façon : le fait, l'exigence, la cause, l'action, la preuve. Si vous tenez cette chaîne, vous n'êtes jamais pris au dépourvu, même sur un sujet que vous n'avez pas révisé.</p></div>
 </section>
 
+<section class="vue" id="v-veille">
+<h2>Veille QHSE</h2>
+<p class="muted">Le bon signal, gratuitement : actualités INRS, EU-OSHA et ministère du Travail, classées par thème. Les textes, la jurisprudence et les normes restent accessibles en un clic plus bas.</p>
+<div class="vstats">
+<div class="vstat"><b id="v-unread">–</b><span>À lire</span></div>
+<div class="vstat"><b id="v-count">–</b><span>Sujets</span></div>
+<div class="vstat"><b id="v-saved">0</b><span>Enregistrés</span></div>
+</div>
+<div class="card">
+<input type="search" id="vq" placeholder="Rechercher : amiante, RPS, chute, ISO 45001…" aria-label="Rechercher dans la veille">
+<div class="vchips" id="vthemes" aria-label="Filtrer par thème"></div>
+<div class="vchips" id="vsrcs" aria-label="Filtrer par source"></div>
+</div>
+<div class="vstatus"><span id="vupdated">Chargement de la veille…</span><button class="vrefresh" id="vrefresh" type="button">Actualiser</button></div>
+<div id="vlist"></div>
+<h3>Sources officielles à consulter</h3>
+<div class="card tint">
+<p class="muted" style="margin-bottom:10px">Les flux automatiques couvrent la prévention et l'actualité sociale. Pour un texte, une décision ou une norme précise, ouvrez directement la source.</p>
+<div class="vdir">
+<a href="https://www.inrs.fr/actualites" target="_blank" rel="noopener"><b>INRS · Actualités</b><span>Risques, prévention, bulletin juridique</span></a>
+<a href="https://osha.europa.eu/fr" target="_blank" rel="noopener"><b>EU-OSHA</b><span>Agence européenne pour la santé et sécurité au travail</span></a>
+<a href="https://travail-emploi.gouv.fr" target="_blank" rel="noopener"><b>Ministère du Travail</b><span>Textes, campagnes et dossiers professionnels</span></a>
+<a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener"><b>Légifrance</b><span>Codes, lois, décrets et textes en vigueur</span></a>
+<a href="https://www.courdecassation.fr" target="_blank" rel="noopener"><b>Cour de cassation · Judilibre</b><span>Décisions publiées et recherche de jurisprudence</span></a>
+<a href="https://www.anses.fr/fr/theme-sante-travail" target="_blank" rel="noopener"><b>ANSES · Santé au travail</b><span>Expertise, expositions et alertes sanitaires</span></a>
+<a href="https://aida.ineris.fr" target="_blank" rel="noopener"><b>AIDA · INERIS</b><span>Installations classées ICPE et prescriptions</span></a>
+<a href="https://www.afnor.org" target="_blank" rel="noopener"><b>AFNOR</b><span>Normes ISO 9001, 14001, 45001 et actualités</span></a>
+</div>
+</div>
+<p class="vmicro">Veille informative, ni conseil juridique ni prestation commerciale. Vérifiez toujours le texte en vigueur sur Légifrance. Les flux sont actualisés automatiquement chaque matin.</p>
+</section>
 </main>
 
 <nav class="tabs" id="tabs">
@@ -266,6 +338,7 @@ a{color:var(--teal)}
 <button data-v="expert"><i>⤴</i>Expert</button>
 <button data-v="coach"><i>◎</i>Coach</button>
 <button data-v="ressources"><i>★</i>Sources</button>
+<button data-v="veille"><i>◉</i>Veille</button>
 </nav>
 
 <script>
@@ -617,6 +690,74 @@ function armReminder(){
   },target-now);
 }
 armReminder();
+</script>
+<script>
+(function(){
+var VKEY='qhse_veille_v1',VDATA_KEY='qhse_veille_data_v1';
+var VEILLE_FALLBACK={"updatedAt":"2026-12-20T00:31:58.077Z","generator":"Veille QHSE · socle public gratuit","report":[{"id":"inrs","name":"INRS","status":"ok","count":10},{"id":"osha","name":"EU-OSHA","status":"ok","count":10},{"id":"travail","name":"Ministère du Travail","status":"ok","count":2}],"items":[{"id":"inrs-8vojwy","sourceId":"inrs","source":"INRS","title":"Présentation du bulletin d’actualité juridique de novembre 2026","url":"https://www.inrs.fr/actualites/bulletin-juridique-novembre-INRS-2026.html","date":"2026-12-18","summary":"Chaque mois, l’INRS propose dans un bulletin téléchargeable une sélection de textes officiels intéressant la prévention des risques professionnels parus récemment en France et en Europe. Le bulletin numéro 11 de novembre 2026 est disponible.","theme":"Réglementation"},{"id":"inrs-h5j0cu","sourceId":"inrs","source":"INRS","title":"Webinaire \"Chutes de plain-pied\" : la vidéo est disponible.","url":"https://www.inrs.fr/footer/actes-evenements/webinaire-chutes-plain-pied-15-12-2026.html","date":"2026-12-18","summary":"Le 15 décembre 2026, l'INRS a organisé un webinaire consacré à la prévention des chutes de plain-pied au travail. Ce webinaire a permis de présenter une démarche structurée pour prévenir les risques, à partir de données, d’analyses d’accidents et de situations concrètes. La vidéo est disponible.","theme":"Ressources & recherche"},{"id":"inrs-j4wpl1","sourceId":"inrs","source":"INRS","title":"Enseignement supérieur : un partenariat renouvelé avec le réseau des IAE","url":"https://www.inrs.fr/actualites/enseignement-superieur-partenariat-INRS.html","date":"2026-12-17","summary":"Le 9 décembre 2026, l’Institut national de recherche et de sécurité pour la prévention des accidents du travail et des maladies professionnelles (INRS), la Caisse nationale d’assurance maladie (Cnam) et l’Association nationale des instituts d’administration des entreprises (IAE France) ont signé une nouvelle convention de…","theme":"Actualités INRS"},{"id":"inrs-1f2o4du","sourceId":"inrs","source":"INRS","title":"Le big data au service de la santé et sécurité au travail à l’horizon 2040","url":"https://www.inrs.fr/actualites/big-data-prospective-inrs.html","date":"2026-12-16","summary":"Le 10 décembre 2026, l’INRS a organisé une matinée prospective consacrée au big data dans le domaine de la santé et sécurité au travail à l’horizon 2040. Cet événement a été l’occasion de présenter les résultats de l’exercice de prospective conduit par l’INRS et de les mettre en débat avec les acteurs concernés : partenaires…","theme":"Ressources & recherche"},{"id":"inrs-pnsrrp","sourceId":"inrs","source":"INRS","title":"Éco-anxiété et santé-sécurité au travail","url":"https://www.inrs.fr/actualites/eco-anxiete.html","date":"2026-12-15","summary":"Les inquiétudes liées aux dégradations de l’environnement concernent aujourd’hui de nombreux salariés. Comment prendre en compte l’éco-anxiété en matière de prévention ? Une nouvelle publication de l’INRS propose des clés pour comprendre et agir. Les explications de Clément Colin et Vincent Grosjean, responsables d’études à…","theme":"Santé & RPS"},{"id":"osha-1y3hf4h","sourceId":"osha","source":"EU-OSHA","title":"L’EU-OSHA déconseille l’utilisation de certaines données de l’enquête «OSH Pulse»","url":"https://osha.europa.eu/fr/highlights/eu-osha-advises-against-use-some-osh-pulse-survey-data","date":"2026-12-15","summary":"L’EU-OSHA a récemment été alertée d’anomalies dans les ensembles de données de ses enquêtes «Le pouls de la SST» réalisées par le contractant Ipsos dans le cadre du contrat-cadre Eurobaromètre Flash. Les préoccupations portent sur les pratiques de collecte et de traitement des données lors de l’exécution du contrat d’entretiens…","theme":"Données & enquêtes"},{"id":"inrs-1cb8og2","sourceId":"inrs","source":"INRS","title":"Numéro 188 de la revue Références en santé au travail","url":"https://www.inrs.fr/publications/rst.html","date":"2026-12-15","summary":"Le numéro 188 de la revue trimestrielle de l'INRS destinée aux acteurs des services de prévention et de santé au travail vient de paraître. Au sommaire, notamment, un Grand angle sur le recours au questionnaire dans la démarche de prévention des risques psychosociaux ou encore un article sur l'endométriose en santé au travail…","theme":"Ressources & recherche"},{"id":"inrs-se4egq","sourceId":"inrs","source":"INRS","title":"Centre de méthanisation-compostage : valoriser les biodéchets en limitant les risques","url":"https://www.inrs.fr/actualites/centre-methanisation-compostage.html","date":"2026-12-11","summary":"Les salariés des centres de valorisation des biodéchets par méthanisation ou compostage sont exposés à de nombreux risques, notamment chimiques et biologiques. L’INRS propose des outils pour aider les entreprises à prévenir les risques, et notamment une nouvelle brochure qui présente des mesures de prévention, dont certaines…","theme":"Environnement"},{"id":"inrs-1rap1kz","sourceId":"inrs","source":"INRS","title":"[RECHERCHE] Rapport 2025-2026 de l’INRS","url":"https://www.inrs.fr/actualites/rapport-etudes-recherche-2025-2026.html","date":"2026-12-10","summary":"Casques à conduction osseuse, batteries lithium-ion, PFAS, risques psychosociaux… Dans son nouveau rapport « Études et recherche », l’INRS présente les 109 études conduites sur la période 2025-2026. Ces travaux de recherche de l’INRS contribuent à enrichir les connaissances scientifiques et techniques et à les traduire en…","theme":"Ressources & recherche"},{"id":"travail-wjo7ao","sourceId":"travail","source":"Ministère du Travail","title":"La prévention des risques liés à l'amiante","url":"https://travail-emploi.gouv.fr/la-prevention-des-risques-lies-lamiante","date":"2026-12-10","summary":"L’amiante constitue un sujet de santé publique réglementé de manière strict en France. Interdit en 1997, l’amiante est hautement toxique...","theme":"Droit du travail"},{"id":"inrs-olmi37","sourceId":"inrs","source":"INRS","title":"Travail et Sécurité : numéro de décembre 2026","url":"https://www.inrs.fr/actualites/TS-887-decembre-2026.html","date":"2026-12-10","summary":"Le numéro 887 du magazine Travail & Sécurité est paru. Le dossier du mois est consacré au traitement des déchets d’équipements électriques et électroniques (D3E). Au sommaire, découvrez un entretien avec Thiébault Clément sur la prévention dans le BTP, une journée avec un toxicologue de SPSTI, un reportage « En images » sur une…","theme":"Ressources & recherche"},{"id":"inrs-38xsth","sourceId":"inrs","source":"INRS","title":"Espaces de bureaux : intégrer la prévention dès la conception","url":"https://www.inrs.fr/actualites/nouvelle-brochure-ed6560-espaces-bureaux.html","date":"2026-12-09","summary":"Intégrer la prévention des risques professionnels dès la conception ou le réaménagement d’espaces de bureaux permet de limiter les risques d’accidents du travail et de maladies professionnelles. L’INRS propose dans une nouvelle publication une démarche de prévention des risques professionnels en quatre points pour guider les…","theme":"Risques & prévention"},{"id":"travail-1jbckg8","sourceId":"travail","source":"Ministère du Travail","title":"Les risques industriels","url":"https://travail-emploi.gouv.fr/les-risques-industriels","date":"2026-12-01","summary":"Cette nouvelle édition de la Lettre du Comité d’histoire des administrations chargées du travail, de l’emploi et de la formation professionnelle (CHATEFP) aborde les risques industriels.","theme":"Droit du travail"},{"id":"osha-vb1ot2","sourceId":"osha","source":"EU-OSHA","title":"Une meilleure protection des travailleurs du secteur de l’audiovisuel grâce à l’OiRA","url":"https://osha.europa.eu/fr/highlights/better-protection-audiovisual-workers-oira","date":"2026-11-30","summary":"Les horaires de travail exigeants, les tâches physiquement pénibles et l’exposition au harcèlement peuvent gravement compromettre la sécurité et la santé des travailleurs du secteur audiovisuel. Afin d’aider les employeurs à s’attaquer à ces facteurs de risque et à d’autres sur le lieu de travail, les partenaires sociaux…","theme":"Santé mentale & RPS"},{"id":"osha-rarm9g","sourceId":"osha","source":"EU-OSHA","title":"Aides-soignants en milieux hospitaliers et cliniques: aperçu des enjeux en matière de sécurité et de santé au travail","url":"https://osha.europa.eu/fr/publications/hospital-and-clinical-healthcare-assistants-overview-occupational-safety-and-health","date":"2026-11-23","summary":"Ce rapport constitue la première étude à grande échelle des risques en matière de sécurité et de santé au travail auxquels sont exposés les aides-soignants travaillant dans les hôpitaux et établissements cliniques. Il examine également les effets de ces risques sur leur santé physique et mentale. Le rapport souligne la…","theme":"Santé mentale & RPS"},{"id":"osha-19s2feo","sourceId":"osha","source":"EU-OSHA","title":"Auxiliaires de santé en Écosse: des fonctions plus sûres grâce à la formation et au développement des compétences","url":"https://osha.europa.eu/fr/publications/healthcare-support-workers-scotland-safer-roles-through-development-and-education","date":"2026-11-23","summary":"Cette étude de cas examine le cadre national écossais de formation et de développement des compétences destiné aux auxiliaires de santé. Ce cadre vise à mieux définir les fonctions, à établir des niveaux de compétences structurés et à garantir des pratiques de délégation des tâches plus sûres. En associant ressources…","theme":"Actualités européennes"},{"id":"osha-1w34lz4","sourceId":"osha","source":"EU-OSHA","title":"Bonnes fêtes de fin d’année! Merci pour votre soutien en 2026","url":"https://osha.europa.eu/fr/highlights/seasons-greetings-thank-you-your-support-2026","date":"2026-11-23","summary":"Alors que l’année 2026 touche à sa fin, célébrons ensemble une nouvelle année de collaboration en faveur de lieux de travail plus sûrs et plus sains. Qu’il s’agisse de nouvelles recherches, de ressources pratiques, de campagnes ou d’initiatives visant les lieux de travail à travers l’Europe, la collaboration a été au cœur des…","theme":"Actualités européennes"},{"id":"osha-1j39f6n","sourceId":"osha","source":"EU-OSHA","title":"Care4care: une intervention mise en œuvre via une plateforme pour promouvoir la sécurité psychosociale et la santé mentale","url":"https://osha.europa.eu/fr/publications/care4care-platform-based-intervention-promoting-psychosocial-safety-and-mental-health","date":"2026-11-23","summary":"Cette étude de cas présente une intervention mise en œuvre via une plateforme et destinée à prévenir les risques psychosociaux dans les établissements de soins. Elle s’appuie sur une approche hybride associant formation numérique, évaluation en milieu de travail et ateliers organisés en équipe. Les résultats indiquent des…","theme":"Santé mentale & RPS"},{"id":"osha-hln556","sourceId":"osha","source":"EU-OSHA","title":"Lutter contre la violence à l’égard des professionnels de santé: enseignements tirés du Portugal","url":"https://osha.europa.eu/fr/publications/addressing-violence-against-healthcare-workers-lessons-portugal","date":"2026-11-23","summary":"Cette étude de cas examine la violence au travail dans les établissements de soins, qui constitue un risque persistant en matière de sécurité et de santé au travail. Elle analyse la réponse apportée par le Portugal, qui associe stratégies de prévention, systèmes de signalement, structures de coordination et accompagnement des…","theme":"Santé mentale & RPS"},{"id":"osha-1rhuxo6","sourceId":"osha","source":"EU-OSHA","title":"Manutention et déplacement des patients en toute sécurité: enseignements tirés des exemples danois, suédois et espagnol","url":"https://osha.europa.eu/fr/publications/safe-patient-handling-and-movement-practice-lessons-denmark-sweden-and-spain","date":"2026-11-23","summary":"Cette étude de cas examine différentes approches visant à assurer la manutention et le déplacement des patients en toute sécurité, afin de prévenir les troubles musculo-squelettiques chez les professionnels de santé. S’appuyant sur les pratiques mises en œuvre au Danemark, en Suède et en Espagne, elle analyse le rôle de la…","theme":"Outils & prévention"},{"id":"osha-mtfdfq","sourceId":"osha","source":"EU-OSHA","title":"Modèle de soins renforcés: soutenir les soins aux patients et le bien-être des aides-soignants dans les hôpitaux pour soins aigus","url":"https://osha.europa.eu/fr/publications/enhanced-care-model-supporting-patient-care-and-healthcare-assistants-wellbeing-acute-hospitals","date":"2026-11-23","summary":"Le modèle de soins renforcés est une approche structurée et fondée sur des données probantes, mise en œuvre dans les hôpitaux pour soins aigus afin d’assurer une prise en charge individuelle plus sûre et plus cohérente des patients présentant des besoins complexes. Il renforce la formation et l’accompagnement des…","theme":"Santé mentale & RPS"},{"id":"osha-15ncil1","sourceId":"osha","source":"EU-OSHA","title":"Résumé - Aides-soignants en milieux hospitaliers et cliniques: aperçu des enjeux en matière de sécurité et de santé au travail","url":"https://osha.europa.eu/fr/publications/summary-hospital-and-clinical-healthcare-assistants-overview-occupational-safety-and-health","date":"2026-11-23","summary":"Ce rapport constitue la première étude à grande échelle des risques en matière de sécurité et de santé au travail auxquels sont exposés les aides-soignants travaillant dans les hôpitaux et établissements cliniques. Il examine également les effets de ces risques sur leur santé physique et mentale. Le rapport souligne la…","theme":"Santé mentale & RPS"}]};
+var vdata=VEILLE_FALLBACK,vBusy=false,vOffline=false;
+try{var vc=JSON.parse(localStorage.getItem(VDATA_KEY)||'null');if(vc&&vc.items&&vc.items.length&&(!VEILLE_FALLBACK.updatedAt||vc.updatedAt>VEILLE_FALLBACK.updatedAt)){vdata=vc;}}catch(e){}
+var vstate={saved:[],read:{},theme:'Tous',source:'Tous'};
+try{var vs=JSON.parse(localStorage.getItem(VKEY)||'null');if(vs&&typeof vs==='object'){if(Array.isArray(vs.saved))vstate.saved=vs.saved;if(vs.read&&typeof vs.read==='object')vstate.read=vs.read;if(typeof vs.theme==='string')vstate.theme=vs.theme;if(typeof vs.source==='string')vstate.source=vs.source;}}catch(e){}
+function vesc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function vpersist(){try{localStorage.setItem(VKEY,JSON.stringify(vstate));}catch(e){}}
+function vfmtDate(s){if(!s)return 'Date non précisée';var d=new Date(s+'T12:00:00');if(isNaN(d.getTime()))return s;try{return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});}catch(e){return s;}}
+function vfmtUpdated(){try{var d=new Date(vdata.updatedAt);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}catch(e){return 'date inconnue';}}
+function vchips(){
+  var themes=['Tous'];vdata.items.forEach(function(it){if(themes.indexOf(it.theme)<0)themes.push(it.theme);});
+  var th=themes.map(function(t){return '<button type="button" class="vchip'+(vstate.theme===t?' on':'')+'" data-vtheme="'+vesc(t)+'">'+vesc(t)+'</button>';}).join('');
+  var srcs=[['Tous','Tous'],['inrs','INRS'],['osha','EU-OSHA'],['travail','Ministère'],['saved','★ Enregistrés']];
+  var sc=srcs.map(function(x){return '<button type="button" class="vchip'+(vstate.source===x[0]?' on':'')+'" data-vsrc="'+x[0]+'">'+x[1]+'</button>';}).join('');
+  document.getElementById('vthemes').innerHTML=th;document.getElementById('vsrcs').innerHTML=sc;
+}
+function vfiltered(){
+  var q=(document.getElementById('vq').value||'').toLowerCase().trim(),words=q?q.split(/\s+/):[];
+  return vdata.items.filter(function(it){
+    if(vstate.theme!=='Tous'&&it.theme!==vstate.theme)return false;
+    if(vstate.source==='saved'){if(vstate.saved.indexOf(it.id)<0)return false;}else if(vstate.source!=='Tous'&&it.sourceId!==vstate.source)return false;
+    if(words.length){var hay=(it.title+' '+it.summary+' '+it.source+' '+it.theme).toLowerCase();for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])<0)return false;}}
+    return true;
+  });
+}
+function vstatus(){
+  var el=document.getElementById('vupdated');if(!el)return;
+  if(vBusy){el.textContent='Actualisation en cours…';return;}
+  el.textContent=(vOffline?'Dernière version enregistrée : ':'Dernière actualisation : ')+vfmtUpdated()+' · '+vdata.items.length+' sujets';
+}
+function vrender(){
+  var items=vdata.items||[];var unread=0;items.forEach(function(it){if(!vstate.read[it.id])unread++;});
+  document.getElementById('v-unread').textContent=unread;
+  document.getElementById('v-count').textContent=items.length;
+  document.getElementById('v-saved').textContent=vstate.saved.length;
+  vchips();
+  var list=vfiltered();
+  document.getElementById('vlist').innerHTML=list.length?list.map(function(it){
+    var isSaved=vstate.saved.indexOf(it.id)>=0,isRead=!!vstate.read[it.id];
+    return '<article class="vitem'+(isRead?' read':'')+'"><div class="vtop"><span class="vsrc s-'+vesc(it.sourceId)+'">'+vesc(it.source)+'</span><span class="vdate">'+vesc(vfmtDate(it.date))+'</span></div><h3><a href="'+vesc(it.url)+'" target="_blank" rel="noopener" data-vopen="'+vesc(it.id)+'">'+vesc(it.title)+'</a></h3><p class="vsum">'+vesc(it.summary||'Présentation disponible sur le site officiel de la source.')+'</p><div class="vmeta"><span class="vtheme">'+vesc(it.theme)+'</span><div class="vacts"><button type="button" class="vbtn'+(isSaved?' on':'')+'" data-vact="save" data-vid="'+vesc(it.id)+'">'+(isSaved?'★ Enregistré':'☆ Enregistrer')+'</button><button type="button" class="vbtn lu'+(isRead?' on':'')+'" data-vact="read" data-vid="'+vesc(it.id)+'">'+(isRead?'✓ Lu':'Marquer lu')+'</button></div></div></article>';
+  }).join(''):'<div class="card vempty"><b>Aucun résultat.</b><p class="muted" style="margin:5px 0 0">Essayez un autre mot-clé ou revenez à « Tous ».</p></div>';
+  vstatus();
+}
+function vfetch(){
+  if(vBusy)return;vBusy=true;vOffline=false;vstatus();
+  fetch('veille.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
+    if(!d||!Array.isArray(d.items)||!d.items.length)throw new Error('format');
+    if(!vdata.updatedAt||!d.updatedAt||d.updatedAt>=vdata.updatedAt){vdata=d;}
+    try{localStorage.setItem(VDATA_KEY,JSON.stringify(d));}catch(e){}
+    vBusy=false;vrender();
+  }).catch(function(){vBusy=false;vOffline=true;vrender();});
+}
+var vt=document.getElementById('vthemes');if(vt)vt.addEventListener('click',function(e){var b=e.target.closest('button[data-vtheme]');if(!b)return;vstate.theme=b.getAttribute('data-vtheme');vpersist();vrender();});
+var vr=document.getElementById('vsrcs');if(vr)vr.addEventListener('click',function(e){var b=e.target.closest('button[data-vsrc]');if(!b)return;vstate.source=b.getAttribute('data-vsrc');vpersist();vrender();});
+var vq=document.getElementById('vq');if(vq)vq.addEventListener('input',vrender);
+var vl=document.getElementById('vlist');if(vl)vl.addEventListener('click',function(e){
+  var open=e.target.closest('a[data-vopen]');if(open){var oid=open.getAttribute('data-vopen');if(!vstate.read[oid]){vstate.read[oid]=true;vpersist();vrender();}return;}
+  var b=e.target.closest('button[data-vact]');if(!b)return;var id=b.getAttribute('data-vid'),act=b.getAttribute('data-vact');
+  if(act==='save'){var i=vstate.saved.indexOf(id);if(i>=0)vstate.saved.splice(i,1);else vstate.saved.push(id);}else if(act==='read'){if(vstate.read[id])delete vstate.read[id];else vstate.read[id]=true;}
+  vpersist();vrender();
+});
+var vb=document.getElementById('vrefresh');if(vb)vb.addEventListener('click',vfetch);
+vrender();vfetch();
+})();
 </script>
 </body>
 </html>
