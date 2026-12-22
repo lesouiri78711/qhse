@@ -113,6 +113,70 @@ nav.tabs button{flex:0 0 auto}
 .vmicro{font-size:11.5px;color:var(--muted);line-height:1.45;margin:0 2px 4px}
 .vempty{text-align:center;padding:26px 14px}
 @media(max-width:420px){.vdir{grid-template-columns:1fr}.vstat b{font-size:20px}}
+
+/* Défi Politique qualité — mode jeu */
+#qualitygame{margin:0 0 18px}
+.pqg-hero{background:linear-gradient(150deg,#0e2b33,#123f45 58%,#0f5a54);color:#f3efe6;border-radius:20px;padding:18px 17px 17px;box-shadow:0 8px 24px rgba(14,43,51,.16);overflow:hidden;position:relative}
+.pqg-hero:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(240,217,168,.18),rgba(240,217,168,0) 70%);right:-55px;top:-75px;pointer-events:none}
+.pqg-kicker{display:inline-block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0e2b33;background:#f0d9a8;border-radius:99px;padding:4px 10px}
+.pqg-hero h3{font-size:25px;line-height:1.15;margin:10px 0 6px;font-weight:750;letter-spacing:-.02em;color:#fff}
+.pqg-hero p{font-size:13.5px;line-height:1.48;color:#cfe3de;margin:0 0 12px;max-width:95%}
+.pqg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pqg-chip{font-size:11.5px;padding:4px 9px;border:1px solid rgba(255,255,255,.19);border-radius:999px;background:rgba(255,255,255,.07);color:#eaf4f1}
+.pqg-best{font-size:12.5px;color:#f0d9a8;margin:0 0 10px;font-weight:600}
+.pqg-btn{appearance:none;border:0;width:100%;font-family:inherit;font-size:16px;font-weight:750;padding:15px 16px;border-radius:14px;cursor:pointer;touch-action:manipulation}
+.pqg-btn.primary{background:#f0d9a8;color:#0e2b33;box-shadow:0 4px 0 #c8a86d}
+.pqg-btn.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #c8a86d}
+.pqg-btn.teal{background:var(--teal);color:#fff;box-shadow:0 4px 0 #0a514c}
+.pqg-btn.teal:active{transform:translateY(2px);box-shadow:0 2px 0 #0a514c}
+.pqg-btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
+.pqg-play{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 15px 15px}
+.pqg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.pqg-count{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.pqg-points{font-size:11.5px;color:var(--muted)}
+.pqg-progress{height:9px;background:#e7eee9;border-radius:99px;overflow:hidden;margin:0 0 16px}
+.pqg-progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#12756f,#4fa79a);transition:width .25s ease}
+.pqg-q{font-size:18.5px;line-height:1.34;font-weight:700;margin:0 0 14px;color:var(--ink)}
+.pqg-opts{display:grid;gap:9px}
+.pqg-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid #d9e2dc;border-radius:14px;padding:12px 12px;font-family:inherit;font-size:15.5px;line-height:1.35;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,transform .08s}
+.pqg-opt:active{transform:scale(.99)}
+.pqg-opt.selected{border-color:var(--teal);background:#eaf4f1;box-shadow:0 0 0 2px rgba(18,117,111,.11)}
+.pqg-letter{flex:0 0 29px;width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#eef2ed;color:#36555c;font-weight:750;font-size:13px;line-height:1}
+.pqg-opt.selected .pqg-letter{background:var(--teal);color:#fff}
+.pqg-opt-text{flex:1;padding-top:2px}
+.pqg-nextwrap{margin-top:14px}
+.pqg-actions-note{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+.pqg-result{background:linear-gradient(150deg,#0e2b33,#123f45 55%,#0f5a54);color:#f3efe6;border-radius:20px;padding:19px 16px 17px;text-align:center;position:relative;overflow:hidden}
+.pqg-result h3{color:#fff;font-size:21px;margin:7px 0 2px}
+.pqg-ring{width:148px;height:148px;border-radius:50%;margin:8px auto 10px;display:grid;place-items:center;padding:10px;background:conic-gradient(#f0d9a8 var(--p),rgba(255,255,255,.15) 0)}
+.pqg-ring-inner{width:100%;height:100%;border-radius:50%;background:#103b42;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.pqg-score{font-size:42px;font-weight:800;line-height:1;color:#fff;letter-spacing:-.04em}
+.pqg-score span{font-size:18px;font-weight:500;color:#b8d6cf;letter-spacing:0}
+.pqg-pct{font-size:11.5px;color:#f0d9a8;letter-spacing:.08em;text-transform:uppercase;margin-top:3px;font-weight:700}
+.pqg-verdict{font-size:14.5px;font-weight:650;color:#fff;margin:2px 0 5px}
+.pqg-bestline{font-size:12.5px;color:#b8d6cf;margin:0 0 13px}
+.pqg-result .pqg-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pqg-result .pqg-btn{padding:12px 10px;font-size:14px;box-shadow:none}
+.pqg-btn.gold{background:#f0d9a8;color:#0e2b33}
+.pqg-btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.pqg-recap{margin-top:18px;scroll-margin-top:12px}
+.pqg-recap-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:0 0 10px}
+.pqg-recap-head h3{font-size:19px;margin:0}
+.pqg-recap-head span{font-size:12px;color:var(--muted)}
+.pqg-recapitem{background:#fff;border:1px solid var(--line);border-left:4px solid #7fbf9b;border-radius:14px;padding:12px 13px;margin-bottom:9px}
+.pqg-recapitem.miss{border-left-color:#d99a86}
+.pqg-rtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.pqg-rnum{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pqg-rbadge{font-size:11px;font-weight:750;border-radius:99px;padding:3px 8px;background:#e8f4ee;color:#1c6b4d;white-space:nowrap}
+.pqg-recapitem.miss .pqg-rbadge{background:#faeae6;color:#9a4328}
+.pqg-rq{font-size:15px;line-height:1.38;font-weight:700;margin:0 0 8px}
+.pqg-ans{font-size:13px;line-height:1.4;padding:7px 9px;border-radius:9px;margin:0 0 5px;background:#f3f7f4}
+.pqg-ans.your-wrong{background:#fcf1ed}
+.pqg-ans b{font-weight:750}
+.pqg-ans.correct{background:#eaf5ef}
+.pqg-rexp{font-size:13px;line-height:1.45;color:#3d5058;margin:7px 0 0;padding-top:7px;border-top:1px dashed #e4ddd0}
+@media(max-width:360px){.pqg-result .pqg-actions{grid-template-columns:1fr}.pqg-hero h3{font-size:23px}.pqg-q{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -216,6 +280,8 @@ nav.tabs button{flex:0 0 auto}
 
 <section class="vue" id="v-quiz">
 <h2>Quiz</h2>
+<div id="qualitygame"></div>
+<h3 style="margin-top:22px">Quiz par cours</h3>
 <p class="muted">Un quiz par cours, ou un tirage de dix questions sur l'ensemble. Les réponses changent de place à chaque tirage.</p>
 <div id="quizmods" class="mods"></div>
 <div id="quizbox"></div>
@@ -591,6 +657,78 @@ function drawQ(){
   };}
 }
 drawMods();startQuiz(null);
+
+// Défi Politique qualité — mode jeu
+(function(){
+var PQG_LETTRES=['A','B','C','D'];
+var PQG_DATA=[{"q":"Un audit se distingue d'un diagnostic parce qu'il :","o":["peut se faire sans référentiel et vise surtout le progrès","débouche sur des plans d'action de 2 à 3 ans","s'appuie toujours sur un référentiel et conclut à la conformité ou non-conformité","ne traite que les enjeux externes"],"a":2,"e":"L'audit s'appuie toujours sur un référentiel et conclut à la conformité ou non-conformité. Le diagnostic peut se faire sans référentiel et vise le progrès."},{"q":"Un plan d'action issu d'un audit est généralement :","o":["court, de 1 à 3 mois","annuel","de 3 ans minimum","sans échéance"],"a":0,"e":"Les plans d'action issus d'un audit sont courts, généralement de 1 à 3 mois ; ceux du diagnostic sont plus longs."},{"q":"Parmi ces éléments, lequel est un enjeu interne ?","o":["Une nouvelle réglementation","L'arrivée d'une nouvelle gare","Une évolution technologique comme l'IA","Des clients non satisfaits"],"a":3,"e":"Des clients non satisfaits relèvent de la responsabilité de l'entreprise : c'est un enjeu interne, ici une faiblesse."},{"q":"Dans PESTEL, le E désigne :","o":["Économique","Environnemental","Éthique","Emploi"],"a":1,"e":"PESTEL = Politique, Économique, Social, Technologique, Environnemental, Légal."},{"q":"La vision répond à la question :","o":["Où voulons-nous aller ?","Comment y aller ?","Qui contrôle ?","Combien cela coûte-t-il ?"],"a":0,"e":"La vision fixe où l'on veut aller ; la stratégie explique comment y aller."},{"q":"Pour une vision à 2 ou 3 ans, il faut :","o":["attendre l'échéance pour mesurer l'écart","prévoir des points intermédiaires annuels","réaliser un audit tous les 5 ans","éviter tout objectif chiffré"],"a":1,"e":"Des points intermédiaires annuels permettent de corriger l'écart avant l'échéance."},{"q":"La politique qualité est un ensemble d'engagements pris par :","o":["la direction générale","les salariés","les clients","l'organisme de certification"],"a":0,"e":"La politique qualité rassemble les engagements de la direction générale."},{"q":"La politique qualité est généralement réévaluée :","o":["chaque année","chaque mois","tous les 5 ans","jamais"],"a":0,"e":"Elle est généralement réévaluée chaque année, rarement sur 5 ans."},{"q":"Le coût d'obtention de la qualité (COQ) est égal à :","o":["seulement les coûts de non-qualité","les coûts de non-qualité plus les coûts de prévention et de détection","seulement les coûts de prévention","le chiffre d'affaires multiplié par le taux de rebut"],"a":1,"e":"COQ = coûts de non-qualité externes + internes + coûts de prévention et de détection."},{"q":"La règle de dix signifie qu'au démarrage d'une démarche qualité :","o":["1 € investi en prévention ≈ 10 € de retombées","10 € investis en prévention ≈ 1 € de retombées","1 € investi en détection ≈ 100 € de retombées","10 % du chiffre d'affaires est consacré à la prévention"],"a":0,"e":"Au démarrage d'une démarche qualité, 1 € investi en prévention permet d'obtenir environ 10 € de retombées."},{"q":"Quels coûts sont les moins bien mesurés ?","o":["Les coûts de non-qualité externes","Les coûts de non-qualité internes","Les coûts de prévention et de détection","Tous les coûts sont mesurés de façon identique"],"a":2,"e":"Les coûts de non-qualité sont bien mesurés ; la prévention et la détection le sont moins ou partiellement."},{"q":"Sur la courbe du COQ, au-delà du plateau :","o":["les coûts de non-qualité baissent indéfiniment","les coûts de prévention augmentent fortement pour gagner les derniers points de conformité","tous les coûts deviennent nuls","les contrôles ne sont plus jamais utiles"],"a":1,"e":"Après le plateau, la prévention coûte plus cher pour gagner les derniers points de conformité ; l'entreprise peut décider d'arrêter."},{"q":"Selon le modèle de l'éclatement, un accident résulte :","o":["d'un aléa unique","uniquement d'une faute humaine","de la conjugaison de plusieurs aléas et défaillances en chaîne","toujours d'une défaillance externe"],"a":2,"e":"Un accident est rarement dû à un aléa unique : plusieurs aléas et défaillances se conjuguent en chaîne."},{"q":"Pour réduire le risque, multiplier les contrôleurs sans responsabiliser les postes :","o":["suffit toujours","oblige à supprimer les contrôles","dispense de former les équipes","ne réduit pas le risque : il faut des contrôles au bon endroit, des moyens et des responsabilités"],"a":3,"e":"Sans responsabilisation des postes, le contrôle reste mal positionné ; il faut des contrôles au bon endroit, des moyens et des responsabilités."},{"q":"Sur l'hélicoptère offshore, qui maîtrise les directives techniques ?","o":["L'exploitant","Le constructeur","Le pilote","L'assureur"],"a":1,"e":"Le constructeur maîtrise les directives techniques ; l'exploitant doit suspendre les vols en cas de risque grave pour la sécurité aérienne."},{"q":"Après l'incident des tours d'usinage, la bonne réponse a été :","o":["ignorer le risque car les machines étaient anciennes","fournir seulement des gants aux opérateurs","conserver les mêmes habitudes de travail","fermer l'atelier tant que le risque n'était pas maîtrisé et reprendre les habitudes"],"a":3,"e":"Les machines achetées avant la directive machine laissaient les copeaux côté opérateur : l'atelier a été fermé tant que le risque n'était pas maîtrisé et les habitudes ont été revues."},{"q":"Les dérogations Covid enseignent principalement qu'il faut :","o":["considérer qu'une dérogation temporaire dispense de contrôle","supposer que les contrôles sont toujours réalisés","prévoir un mécanisme de suivi pour vérifier leur application","rendre les dérogations permanentes"],"a":2,"e":"Les dérogations temporaires Covid ont montré que les contrôles n'avaient pas été réalisés l'année suivante : il faut un mécanisme de suivi."},{"q":"Pour les évaluations, la taille recommandée d'un groupe est de :","o":["1 personne","2 à 4 personnes","5 à 8 personnes","10 à 12 personnes"],"a":1,"e":"Les groupes recommandés comptent 2 à 4 personnes ; il est conseillé de changer de groupe entre l'audit d'expérience et la suite."},{"q":"Le dépôt des documents est :","o":["collectif uniquement","individuel, même lorsque le travail est collectif","facultatif","réservé au chef de groupe"],"a":1,"e":"Le dépôt reste toujours individuel, même pour un travail collectif, avec les mêmes trames."},{"q":"L'oral d'un groupe dure environ :","o":["5 minutes","10 minutes","20 minutes","60 minutes"],"a":2,"e":"Chaque groupe dispose d'environ 20 minutes pour l'oral, avec des tours de rôle."}];
+var box=document.getElementById('qualitygame');if(!box){return;}
+var st={screen:'start',questions:[],picks:[],idx:0,score:0,isNew:false};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function shuf(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function startGame(){
+  st.screen='play';st.idx=0;st.picks=[];st.score=0;st.isNew=false;
+  var order=shuf(PQG_DATA.slice());
+  var places=[];for(var p=0;p<order.length;p++){places.push(p%4);}places=shuf(places);
+  st.questions=order.map(function(src,i){
+    var target=places[i],good=src.o[src.a],wrong=[];
+    for(var j=0;j<src.o.length;j++){if(j!==src.a){wrong.push(src.o[j]);}}
+    wrong=shuf(wrong);var opts=[],w=0;
+    for(var k=0;k<4;k++){if(k===target){opts.push(good);}else{opts.push(wrong[w++]);}}
+    return {q:src.q,o:opts,a:target,e:src.e};
+  });
+  drawHeroOrPlay();
+}
+function drawHero(){
+  var b=prog.pqBest||0;
+  box.innerHTML='<div class="pqg-hero"><div class="pqg-kicker">Mode jeu</div><h3>Défi Politique qualité</h3><p>Testez-vous sur le cours : diagnostic, PESTEL, COQ, prévention, traçabilité et cas industriels. Répondez à votre rythme : la note et le corrigé s’affichent à la fin.</p><div class="pqg-chips"><span class="pqg-chip">20 QCM</span><span class="pqg-chip">Note sur 20</span><span class="pqg-chip">Corrigé à la fin</span></div>'+(b?'<div class="pqg-best">Meilleur score : '+b+' / 20</div>':'<div class="pqg-best">Aucun score enregistré pour l’instant</div>')+'<button class="pqg-btn primary" id="pqg-start">Commencer le quiz</button></div>';
+  document.getElementById('pqg-start').onclick=startGame;
+}
+function drawHeroOrPlay(){if(st.screen==='start'){drawHero();}else{drawPlay();}}
+function drawPlay(){
+  var n=st.questions.length,i=st.idx,q=st.questions[i],pick=st.picks[i];
+  if(pick===undefined){pick=null;}
+  var h='<div class="pqg-play"><div class="pqg-head"><span class="pqg-count">Question '+(i+1)+' sur '+n+'</span><span class="pqg-points">1 point par question</span></div><div class="pqg-progress"><i style="width:'+Math.round((i/n)*100)+'%"></i></div><p class="pqg-q">'+esc(q.q)+'</p><div class="pqg-opts">';
+  for(var k=0;k<4;k++){h+='<button class="pqg-opt'+(pick===k?' selected':'')+'" data-pqg-opt="'+k+'"><span class="pqg-letter">'+PQG_LETTRES[k]+'</span><span class="pqg-opt-text">'+esc(q.o[k])+'</span></button>';}
+  h+='</div><div class="pqg-nextwrap"><button class="pqg-btn teal" id="pqg-next"'+(pick===null?' disabled':'')+'>'+(i===n-1?'Voir ma note finale':'Question suivante')+'</button></div>'+(pick===null?'<p class="pqg-actions-note">Touchez une réponse pour continuer.</p>':'')+'</div>';
+  box.innerHTML=h;
+  var os=box.querySelectorAll('[data-pqg-opt]');for(var j=0;j<os.length;j++){os[j].onclick=function(){st.picks[st.idx]=parseInt(this.getAttribute('data-pqg-opt'),10);drawPlay();};}
+  var nx=document.getElementById('pqg-next');if(nx){nx.onclick=function(){if(st.picks[st.idx]===undefined){return;}if(st.idx===st.questions.length-1){finish();}else{st.idx++;drawPlay();}};}
+}
+function finish(){
+  var n=st.questions.length,score=0;
+  for(var i=0;i<n;i++){if(st.picks[i]===st.questions[i].a){score++;}}
+  st.score=score;st.screen='end';
+  var old=prog.pqBest||0;st.isNew=score>old;if(st.isNew){prog.pqBest=score;save();}
+  if(score>0&&typeof addXp==='function'){addXp(score);}
+  drawEnd();
+}
+function verdict(pct){
+  if(pct===100){return 'Sans faute — niveau expert !';}
+  if(pct>=85){return 'Excellent — maîtrise remarquable';}
+  if(pct>=70){return 'Très bien — quelques points à consolider';}
+  if(pct>=55){return 'Bien — relisez les questions manquées';}
+  if(pct>=40){return 'À consolider — reprenez les fiches';}
+  return 'À retravailler — relisez le cours puis rejouez';
+}
+function drawEnd(){
+  var n=st.questions.length,score=st.score,pct=Math.round(score/n*100),best=prog.pqBest||score;
+  var h='<div class="pqg-result"><div class="pqg-kicker">Résultat du défi</div><h3>Votre note finale</h3><div class="pqg-ring" style="--p:'+pct+'%"><div class="pqg-ring-inner"><div class="pqg-score">'+score+'<span>/'+n+'</span></div><div class="pqg-pct">'+pct+' %</div></div></div><div class="pqg-verdict">'+verdict(pct)+'</div><div class="pqg-bestline">'+(st.isNew?'Nouveau meilleur score enregistré !':'Meilleur score : '+best+' / '+n)+'</div><div class="pqg-actions"><button class="pqg-btn gold" id="pqg-gorecap">Voir le corrigé</button><button class="pqg-btn ghost" id="pqg-replay">Rejouer</button></div></div>';
+  h+='<div class="pqg-recap" id="pqg-recap"><div class="pqg-recap-head"><h3>Corrigé détaillé</h3><span>'+score+' bonne'+(score>1?'s':'')+' sur '+n+'</span></div>';
+  for(var i=0;i<n;i++){
+    var q=st.questions[i],p=st.picks[i],ok=p===q.a;
+    var your=(p===undefined?'Aucune réponse':PQG_LETTRES[p]+'. '+q.o[p]);
+    h+='<div class="pqg-recapitem'+(ok?'':' miss')+'"><div class="pqg-rtop"><span class="pqg-rnum">Question '+(i+1)+'</span><span class="pqg-rbadge">'+(ok?'✓ Bonne réponse':'✗ À revoir')+'</span></div><p class="pqg-rq">'+esc(q.q)+'</p>';
+    if(ok){h+='<div class="pqg-ans correct"><b>Votre réponse — juste :</b> '+esc(your)+'</div>';}
+    else{h+='<div class="pqg-ans your-wrong"><b>Votre réponse :</b> '+esc(your)+'</div><div class="pqg-ans correct"><b>Bonne réponse :</b> '+esc(PQG_LETTRES[q.a]+'. '+q.o[q.a])+'</div>';}
+    h+='<p class="pqg-rexp"><b>Pourquoi :</b> '+esc(q.e)+'</p></div>';
+  }
+  h+='</div>';box.innerHTML=h;
+  document.getElementById('pqg-replay').onclick=startGame;
+  document.getElementById('pqg-gorecap').onclick=function(){var r=document.getElementById('pqg-recap');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});}};
+}
+drawHero();
+})();
 
 // cas
 function drawCas(){
