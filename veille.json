@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T12:43:09.489Z",
+  "updatedAt": "2026-12-23T12:20:26.848Z",
   "generator": "Veille QHSE · socle public gratuit",
   "report": [
     {
@@ -22,6 +22,16 @@
     }
   ],
   "items": [
+    {
+      "id": "inrs-p5rynj",
+      "sourceId": "inrs",
+      "source": "INRS",
+      "title": "Danger : charges en mouvement - Une nouvelle affiche de l'INRS",
+      "url": "https://www.inrs.fr/media.html?refINRS=A%20920",
+      "date": "2026-12-23",
+      "summary": "Lors des opérations de levage, les charges en mouvement peuvent représenter un risque important pour les salariés : choc, écrasement, chute de la charge... Une nouvelle affiche de l'INRS (A 920) alerte sur ces dangers.",
+      "theme": "Risques & prévention"
+    },
     {
       "id": "inrs-1gikz5s",
       "sourceId": "inrs",
@@ -131,16 +141,6 @@
       "date": "2026-12-10",
       "summary": "L’amiante constitue un sujet de santé publique réglementé de manière strict en France. Interdit en 1997, l’amiante est hautement toxique...",
       "theme": "Droit du travail"
-    },
-    {
-      "id": "inrs-olmi37",
-      "sourceId": "inrs",
-      "source": "INRS",
-      "title": "Travail et Sécurité : numéro de décembre 2026",
-      "url": "https://www.inrs.fr/actualites/TS-887-decembre-2026.html",
-      "date": "2026-12-10",
-      "summary": "Le numéro 887 du magazine Travail & Sécurité est paru. Le dossier du mois est consacré au traitement des déchets d’équipements électriques et électroniques (D3E). Au sommaire, découvrez un entretien avec Thiébault Clément sur la prévention dans le BTP, une journée avec un toxicologue de SPSTI, un reportage « En images » sur une…",
-      "theme": "Ressources & recherche"
     },
     {
       "id": "travail-1jbckg8",
