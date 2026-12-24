@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:20:26.848Z",
+  "updatedAt": "2026-12-24T12:29:25.353Z",
   "generator": "Veille QHSE · socle public gratuit",
   "report": [
     {
@@ -18,7 +18,7 @@
       "id": "travail",
       "name": "Ministère du Travail",
       "status": "ok",
-      "count": 2
+      "count": 3
     }
   ],
   "items": [
@@ -31,6 +31,16 @@
       "date": "2026-12-23",
       "summary": "Lors des opérations de levage, les charges en mouvement peuvent représenter un risque important pour les salariés : choc, écrasement, chute de la charge... Une nouvelle affiche de l'INRS (A 920) alerte sur ces dangers.",
       "theme": "Risques & prévention"
+    },
+    {
+      "id": "travail-1ktvkgv",
+      "sourceId": "travail",
+      "source": "Ministère du Travail",
+      "title": "Les attributions du CSE en matière de santé, de sécurité et de conditions de travail",
+      "url": "https://travail-emploi.gouv.fr/les-attributions-du-cse-en-matiere-de-sante-de-securite-et-de-conditions-de-travail",
+      "date": "2026-12-23",
+      "summary": "",
+      "theme": "Droit du travail"
     },
     {
       "id": "inrs-1gikz5s",
